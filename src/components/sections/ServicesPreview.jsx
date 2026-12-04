@@ -10,18 +10,28 @@ export default function ServicesPreview() {
   const preview = services.slice(0, 4);
 
   return (
+    // Make sure ref={scope} is on the outermost wrapper
     <section ref={scope} className="bg-ink py-24 md:py-40">
       <div className="mx-auto max-w-[1600px] px-6 md:px-10">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <SectionHeading eyebrow="What We Do" title={<>Services engineered<br />for every scale.</>} />
-          <Link to="/services" className="group inline-flex items-center gap-2 font-display text-sm font-semibold uppercase tracking-[0.18em] text-cream transition hover:text-gold" data-reveal>
+          <Link 
+            to="/services" 
+            className="group inline-flex items-center gap-2 font-display text-sm font-semibold uppercase tracking-[0.18em] text-cream transition hover:text-gold" 
+            data-reveal
+          >
             All Services <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
           </Link>
         </div>
 
         <div className="mt-16 space-y-6 md:mt-24">
           {preview.map((s, i) => (
-            <Link key={s.slug} to={`/services/${s.slug}`} data-reveal className={`group grid items-stretch gap-6 border-t border-cream/10 py-8 transition-colors hover:border-gold md:grid-cols-12 md:gap-10 ${i % 2 === 1 ? 'md:flex-row-reverse' : ''}`}>
+            <Link 
+              key={s.slug} // Ensure unique key is here
+              to={`/services/${s.slug}`} 
+              data-reveal 
+              className={`group grid items-stretch gap-6 border-t border-cream/10 py-8 transition-colors hover:border-gold md:grid-cols-12 md:gap-10 ${i % 2 === 1 ? 'md:flex-row-reverse' : ''}`}
+            >
               <div className="order-2 flex items-start gap-6 md:order-1 md:col-span-1">
                 <span className="font-display text-xs text-silver">{String(i + 1).padStart(2, '0')}</span>
               </div>

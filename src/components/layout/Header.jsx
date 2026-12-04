@@ -25,10 +25,8 @@ export default function Header() {
       <header
         className={`fixed left-0 top-0 z-[100] w-full transition-all duration-500 ${
           scrolled
-            ? // Navy Blue + Golden Gradient Glossy Background
-              'bg-gradient-to-r from-navy-dark/95 via-navy/90 to-gold/10 py-3 backdrop-blur-xl  shadow-[0_10px_30px_-10px_rgba(212,175,55,0.15)]'
-            : // Transparent state at top
-              'bg-gradient-to-b from-navy-dark/80 to-transparent py-5'
+            ? 'bg-gradient-to-r from-navy-dark/95 via-navy/90 to-gold/10 py-3 backdrop-blur-xl border-b border-gold/20 shadow-[0_10px_30px_-10px_rgba(212,175,55,0.15)]'
+            : 'bg-gradient-to-b from-navy-dark/80 to-transparent py-5'
         }`}
       >
         <div className="mx-auto flex max-w-[1600px] items-center justify-between px-6 md:px-10">
@@ -66,13 +64,16 @@ export default function Header() {
             </Link>
           </div>
 
-          <button
-            onClick={() => setOpen(true)}
-            className="flex h-11 w-11 items-center justify-center text-cream transition-colors hover:text-gold lg:hidden"
-            aria-label="Open menu"
-          >
-            <Menu size={26} />
-          </button>
+          {/* Hamburger menu button - hidden when menu is open */}
+          {!open && (
+            <button
+              onClick={() => setOpen(true)}
+              className="flex h-11 w-11 items-center justify-center text-cream transition-colors hover:text-gold lg:hidden"
+              aria-label="Open menu"
+            >
+              <Menu size={26} />
+            </button>
+          )}
         </div>
       </header>
 

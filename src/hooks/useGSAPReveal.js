@@ -7,7 +7,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function useRevealOnScroll({
   selector = '[data-reveal]',
-  stagger = 0.08,
   y = 40,
   duration = 1,
   start = 'top 85%',
@@ -15,42 +14,48 @@ export function useRevealOnScroll({
   const scope = useRef(null);
 
   useEffect(() => {
-    if (!scope.current || prefersReducedMotion()) return;
+    // If reduced motion, do nothing
+    if (prefersReducedMotion()) return;
+    if (!scope.current) return;
 
-    // Use gsap.context to safely encapsulate animations and triggers
+    // Create a safe context
     const ctx = gsap.context(() => {
-      // Check if scope.current exists before querying
-      if (!scope.current) return;
+      // Wait for React to finish rendering DOM elements
+      const timeout = setTimeout(() => {
+        // Re-check if scope still exists (component might have unmounted)
+        if (!scope.current) return;
 
-      const items = scope.current.querySelectorAll(selector);
-      
-      items.forEach((item) => {
-        // Safety check: if element is no longer in DOM, skip it
-        if (!item) return;
+        const items = scope.current.querySelectorAll(selector);
+        
+        items.forEach((item) => {
+          // Double check item is attached to DOM
+          if (!item) return;
 
-        gsap.fromTo(
-          item,
-          { opacity: 0, y },
-          {
-            opacity: 1,
-            y: 0,
-            duration,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: item,
-              start: start,
-              once: true,
-              // Safety: ensure trigger doesn't error out if element is removed
-              invalidateOnRefresh: true,
-            },
-          }
-        );
-      });
+          gsap.fromTo(
+            item,
+            { opacity: 0, y },
+            {
+              opacity: 1,
+              y: 0,
+              duration,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: item,
+                start: start,
+                once: true,
+                invalidateOnRefresh: true,
+              },
+            }
+          );
+        });
+      }, 100); // 100ms delay ensures DOM is stable
+
+      // Cleanup timeout on unmount
+      return () => clearTimeout(timeout);
     }, scope);
 
-    // Cleanup context on unmount to prevent memory leaks and "Invalid scope" errors
     return () => ctx.revert();
-  }, [selector, stagger, y, duration, start]);
+  }, [selector, y, duration, start]);
 
   return scope;
 }
