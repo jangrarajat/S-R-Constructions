@@ -16,9 +16,18 @@ export function useRevealOnScroll({
 
   useEffect(() => {
     if (!scope.current || prefersReducedMotion()) return;
+
+    // Use gsap.context to safely encapsulate animations and triggers
     const ctx = gsap.context(() => {
+      // Check if scope.current exists before querying
+      if (!scope.current) return;
+
       const items = scope.current.querySelectorAll(selector);
+      
       items.forEach((item) => {
+        // Safety check: if element is no longer in DOM, skip it
+        if (!item) return;
+
         gsap.fromTo(
           item,
           { opacity: 0, y },
@@ -27,11 +36,19 @@ export function useRevealOnScroll({
             y: 0,
             duration,
             ease: 'power3.out',
-            scrollTrigger: { trigger: item, start, once: true },
+            scrollTrigger: {
+              trigger: item,
+              start: start,
+              once: true,
+              // Safety: ensure trigger doesn't error out if element is removed
+              invalidateOnRefresh: true,
+            },
           }
         );
       });
     }, scope);
+
+    // Cleanup context on unmount to prevent memory leaks and "Invalid scope" errors
     return () => ctx.revert();
   }, [selector, stagger, y, duration, start]);
 

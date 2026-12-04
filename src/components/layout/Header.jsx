@@ -25,8 +25,8 @@ export default function Header() {
       <header
         className={`fixed left-0 top-0 z-[100] w-full transition-all duration-500 ${
           scrolled
-            ? // Navy Blue + Golden Glass background
-              'bg-gradient-to-r from-navy-dark/95 via-navy/95 to-navy-dark/95 backdrop-blur-2xl py-3 shadow-[0_10px_40px_-10px_rgba(212,175,55,0.15)] '
+            ? // Navy Blue + Golden Gradient Glossy Background
+              'bg-gradient-to-r from-navy-dark/95 via-navy/90 to-gold/10 py-3 backdrop-blur-xl  shadow-[0_10px_30px_-10px_rgba(212,175,55,0.15)]'
             : // Transparent state at top
               'bg-gradient-to-b from-navy-dark/80 to-transparent py-5'
         }`}
@@ -34,7 +34,7 @@ export default function Header() {
         <div className="mx-auto flex max-w-[1600px] items-center justify-between px-6 md:px-10">
           <Link
             to="/"
-            className="font-display text-2xl font-extrabold tracking-tightest text-cream"
+            className="font-display text-2xl font-extrabold tracking-tightest text-cream transition-opacity hover:opacity-90"
             aria-label={`${site.name} home`}
           >
             ATLAS<span className="text-gold-glossy">.</span>
@@ -60,8 +60,7 @@ export default function Header() {
           <div className="hidden items-center gap-4 lg:flex">
             <Link
               to="/contact"
-              // bg-gold-glossy par hover karne se water ripple effect trigger hoga
-              className="bg-gold-glossy rounded-sm px-6 py-3 font-display text-xs font-bold uppercase tracking-[0.18em] transition-all duration-300"
+              className="bg-gold-glossy px-6 py-3 font-display text-xs font-bold uppercase tracking-[0.18em] transition-all duration-300 hover:-translate-y-0.5"
             >
               Contact Us
             </Link>
@@ -69,7 +68,7 @@ export default function Header() {
 
           <button
             onClick={() => setOpen(true)}
-            className="flex  h-11 w-11 items-center justify-center text-cream lg:hidden"
+            className="flex h-11 w-11 items-center justify-center text-cream transition-colors hover:text-gold lg:hidden"
             aria-label="Open menu"
           >
             <Menu size={26} />

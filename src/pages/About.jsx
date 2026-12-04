@@ -40,7 +40,7 @@ export default function About() {
   const handleLoad = (e) => { if (e?.target?.naturalWidth === 0) { handleError(); return; } setImgLoaded(true); };
 
   return (
-    <div ref={scope}>
+    <div ref={scope} className="bg-premium-gradient min-h-screen">
       <section className="relative flex min-h-[70vh] items-end overflow-hidden bg-navy-dark pb-16 pt-48 md:min-h-[80vh] md:pb-24 md:pt-52">
         <div className="absolute inset-0 z-0">
           {!allFailed && <img key={currentSrc} src={currentSrc} alt="About" className={`h-full w-full object-cover transition-opacity duration-700 ${imgLoaded ? 'opacity-100' : 'opacity-0'}`} onLoad={handleLoad} onError={handleError} />}
@@ -55,14 +55,14 @@ export default function About() {
         </div>
       </section>
 
-      <section className="bg-ink py-16 md:py-24">
+      <section className="bg-premium-gradient-alt py-16 md:py-24">
         <div className="mx-auto grid max-w-[1600px] gap-8 px-6 md:grid-cols-12 md:gap-12 md:px-10">
           <div className="md:col-span-7"><RevealImage src={IMG2} alt="Architect at work" className="aspect-[4/3] w-full" /></div>
           <div className="flex flex-col justify-end md:col-span-5"><RevealImage src={IMG3} alt="Construction site" className="aspect-square w-full" /></div>
         </div>
       </section>
 
-      <section className="bg-ink py-24 md:py-40">
+      <section className="bg-premium-gradient py-24 md:py-40">
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 md:grid-cols-2 md:gap-24 md:px-10">
           <div>
             <p className="eyebrow mb-6" data-reveal>Our History</p>
@@ -87,7 +87,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="border-y border-cream/10 bg-ink py-20 md:py-28">
+      <section className="border-y border-cream/10 bg-premium-gradient-alt py-20 md:py-28">
         <div className="mx-auto max-w-[1600px] px-6 md:px-10">
           <div className="grid grid-cols-2 gap-y-12 md:grid-cols-4">
             {[
@@ -105,12 +105,12 @@ export default function About() {
         </div>
       </section>
 
-      <section className="bg-ink py-24 md:py-40">
+      <section className="bg-premium-gradient py-24 md:py-40">
         <div className="mx-auto max-w-[1600px] px-6 md:px-10">
           <SectionHeading eyebrow="What We Stand For" title={<>Core values.</>} />
-          <div className="mt-16 grid gap-px bg-cream/10 md:grid-cols-4">
+          <div className="mt-16 grid gap-6 md:grid-cols-4">
             {values.map((v) => (
-              <div key={v.t} data-reveal className="bg-ink p-8 md:p-10">
+              <div key={v.t} data-reveal className="bg-glass-navy p-8 md:p-10">
                 <h3 className="font-display text-2xl font-bold text-cream">{v.t}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-silver">{v.d}</p>
               </div>
@@ -119,7 +119,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="bg-ink py-24 md:py-40">
+      <section className="bg-premium-gradient-alt py-24 md:py-40">
         <div className="mx-auto max-w-[1600px] px-6 md:px-10">
           <SectionHeading eyebrow="Leadership" title={<>The people<br />behind the work.</>} />
           <div className="mt-16 grid gap-8 sm:grid-cols-2 md:mt-24 lg:grid-cols-4">
@@ -134,7 +134,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="bg-ink pb-24 md:pb-40">
+      <section className="bg-premium-gradient pb-24 md:pb-40">
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 md:grid-cols-2 md:px-10">
           <div>
             <p className="eyebrow mb-6" data-reveal>Safety & Quality</p>

@@ -10,7 +10,7 @@ import CTASection from '../components/sections/CTASection';
 
 export default function Home() {
   return (
-    <>
+    <div className="bg-premium-gradient min-h-screen">
       <Hero />
       <Intro />
       <Stats />
@@ -20,6 +20,6 @@ export default function Home() {
       <ProcessTimeline />
       <Testimonials />
       <CTASection />
-    </>
+    </div>
   );
 }

@@ -49,8 +49,7 @@ export default function Contact() {
   };
 
   return (
-    <div ref={scope}>
-      {/* Hero Section */}
+    <div ref={scope} className="bg-premium-gradient min-h-screen">
       <section className="relative flex min-h-[60vh] items-end overflow-hidden bg-navy-dark pb-16 pt-48 md:min-h-[70vh] md:pb-24 md:pt-52">
         <div className="absolute inset-0 z-0">
           {!allFailed && <img key={currentSrc} src={currentSrc} alt="Contact Atlas" className={`h-full w-full object-cover transition-opacity duration-700 ${imgLoaded ? 'opacity-100' : 'opacity-0'}`} onLoad={(e) => { if (e.target.naturalWidth > 0) setImgLoaded(true); else setSrcIndex(i => i + 1); }} onError={() => setSrcIndex(i => i + 1)} />}
@@ -64,11 +63,9 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* Main Content Section */}
-      <section className="bg-ink pb-24 pt-16 md:pb-40 md:pt-24">
+      <section className="bg-premium-gradient-alt pb-24 pt-16 md:pb-40 md:pt-24">
         <div className="mx-auto grid max-w-[1600px] gap-16 px-6 md:grid-cols-12 md:px-10">
           
-          {/* Left Sidebar: Contact Info & Buttons */}
           <div className="md:col-span-4">
             <div className="space-y-8">
               <div data-reveal>
@@ -91,35 +88,17 @@ export default function Contact() {
                 <p className="mt-3 text-sm text-silver">{site.hours}</p>
               </div>
 
-              {/* --- NEW GLOSSY BUTTONS --- */}
               <div className="flex flex-wrap gap-3 pt-4" data-reveal>
-                <a 
-                  href={getWhatsAppLink()} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="bg-gold-glossy rounded-sm inline-flex items-center gap-2 px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.18em] transition-transform duration-300 hover:-translate-y-1"
-                >
+                <a href={getWhatsAppLink()} target="_blank" rel="noopener noreferrer" className="bg-gold-glossy inline-flex items-center gap-2 px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.18em] transition-transform duration-300 hover:-translate-y-1">
                   <MessageCircle size={16} /> WhatsApp
                 </a>
-                
-                <a 
-                  href={`tel:${site.phoneHref}`} 
-                  className="bg-gold-glossy inline-flex rounded-sm items-center gap-2 px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.18em] transition-transform duration-300 hover:-translate-y-1"
-                >
+                <a href={`tel:${site.phoneHref}`} className="bg-gold-glossy inline-flex items-center gap-2 px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.18em] transition-transform duration-300 hover:-translate-y-1">
                   <Phone size={16} /> Call Now
                 </a>
-
-                <a 
-                  href={site.socials.linkedin} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="bg-gold-glossy inline-flex items-center rounded-sm gap-2 px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.18em] transition-transform duration-300 hover:-translate-y-1"
-                >
+                <a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" className="bg-gold-glossy inline-flex items-center gap-2 px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.18em] transition-transform duration-300 hover:-translate-y-1">
                   <Linkedin size={16} /> LinkedIn
                 </a>
               </div>
-              {/* --- END NEW GLOSSY BUTTONS --- */}
-
             </div>
 
             <div className="mt-12 overflow-hidden" data-reveal>
@@ -127,8 +106,7 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* Right Side: Form */}
-          <div className="md:col-span-8">
+          <div className="md:col-span-8 bg-glass-navy p-6 md:p-10">
             {submitted ? (
               <div className="border border-gold/40 bg-gold/10 p-8">
                 <h2 className="font-display text-2xl font-bold text-cream">Thank you.</h2>
@@ -180,7 +158,7 @@ export default function Contact() {
                   <label className="mb-2 block text-xs uppercase tracking-[0.18em] text-silver">Project Description</label>
                   <textarea rows={6} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="w-full border border-cream/20 bg-transparent px-4 py-3 text-sm text-cream outline-none focus:border-gold" />
                 </div>
-                <button type="submit" className="bg-gold-glossy rounded-sm inline-flex items-center gap-3 px-8 py-4 font-display text-sm font-semibold uppercase tracking-[0.12em] transition-all duration-300">
+                <button type="submit" className="bg-gold-glossy inline-flex items-center gap-3 px-8 py-4 font-display text-sm font-semibold uppercase tracking-[0.12em] transition-all duration-300">
                   Send Inquiry
                 </button>
               </form>
