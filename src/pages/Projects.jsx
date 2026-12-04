@@ -9,12 +9,17 @@ import { prefersReducedMotion } from '../utils/animations';
 import CTASection from '../components/sections/CTASection';
 
 gsap.registerPlugin(Flip);
-const HERO_IMAGES = ['/images/projects-hero.jpg', 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2400&q=80'];
+
+const HERO_IMAGES = [
+  '/images/projects-hero.jpg', 
+  'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2400&q=80'
+];
 
 export default function Projects() {
   const [active, setActive] = useState('all');
   const gridRef = useRef(null);
   const itemsRef = useRef({});
+  
   const [srcIndex, setSrcIndex] = useState(0);
   const [imgLoaded, setImgLoaded] = useState(false);
   const currentSrc = HERO_IMAGES[srcIndex];
@@ -31,7 +36,14 @@ export default function Projects() {
     const state = Flip.getState(allItems);
     setActive(id);
     requestAnimationFrame(() => {
-      Flip.from(state, { duration: 0.7, ease: 'power3.inOut', absolute: true, stagger: 0.03, onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5 }), onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.9, duration: 0.4 }) });
+      Flip.from(state, { 
+        duration: 0.7, 
+        ease: 'power3.inOut', 
+        absolute: true, 
+        stagger: 0.03, 
+        onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5 }), 
+        onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.9, duration: 0.4 }) 
+      });
     });
   };
 
@@ -39,6 +51,7 @@ export default function Projects() {
 
   return (
     <div>
+      {/* Hero Section */}
       <section className="relative flex min-h-[60vh] items-end overflow-hidden bg-navy-dark pb-16 pt-48 md:min-h-[70vh] md:pb-24 md:pt-52">
         <div className="absolute inset-0 z-0">
           {!allFailed && <img key={currentSrc} src={currentSrc} alt="Projects" className={`h-full w-full object-cover transition-opacity duration-700 ${imgLoaded ? 'opacity-100' : 'opacity-0'}`} onLoad={(e) => { if (e.target.naturalWidth > 0) setImgLoaded(true); else setSrcIndex(i => i + 1); }} onError={() => setSrcIndex(i => i + 1)} />}
@@ -52,16 +65,31 @@ export default function Projects() {
         </div>
       </section>
 
+      {/* Filter Section - Mobile Fixed */}
       <section className="sticky top-[68px] z-40 border-y border-cream/10 bg-ink/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1600px] gap-2 overflow-x-auto px-6 py-4 md:gap-4 md:px-10">
-          {categories.map((c) => (
-            <button key={c.id} onClick={() => handleFilter(c.id)} className={`whitespace-nowrap px-4 py-2 font-display text-xs font-semibold uppercase tracking-[0.18em] transition-colors ${active === c.id ? 'bg-gold-glossy' : 'text-cream/70 hover:text-cream'}`}>
-              {c.label}
-            </button>
-          ))}
+        <div className="mx-auto max-w-[1600px] px-6 md:px-10">
+          
+          {/* overflow-x-auto enables horizontal scrolling on mobile */}
+          <div className="flex gap-3 overflow-x-auto py-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {categories.map((c) => (
+              <button 
+                key={c.id} 
+                onClick={() => handleFilter(c.id)} 
+                className={`shrink-0 whitespace-nowrap px-5 py-2.5 font-display text-xs font-semibold uppercase tracking-[0.18em] transition-colors duration-300 ${
+                  active === c.id 
+                    ? 'bg-gold-glossy' // Active state uses Glossy Gold
+                    : 'bg-navy/50 text-cream/70 hover:text-cream hover:bg-navy' // Inactive states
+                }`}
+              >
+                {c.label}
+              </button>
+            ))}
+          </div>
+
         </div>
       </section>
 
+      {/* Projects Grid */}
       <section className="bg-ink py-16 md:py-24">
         <div ref={gridRef} className="mx-auto grid max-w-[1600px] grid-cols-1 gap-6 px-6 sm:grid-cols-2 md:gap-8 md:px-10">
           {filtered.map((p, i) => {
@@ -82,6 +110,7 @@ export default function Projects() {
           })}
         </div>
       </section>
+      
       <CTASection />
     </div>
   );
