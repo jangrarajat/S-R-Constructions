@@ -35,6 +35,7 @@ export default function PageTransition({ children }) {
 
   return (
     <>
+      {/* Curtain is now Gold (bg-orange maps to Gold in config) */}
       <div
         ref={curtainRef}
         className="pointer-events-none fixed inset-0 z-[95] bg-orange"

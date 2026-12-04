@@ -4,11 +4,20 @@ export default {
   theme: {
     extend: {
       colors: {
-        charcoal: '#171717',
-        ink: '#101010',
-        orange: '#F26A21',
-        warmwhite: '#F3F0E9',
-        concrete: '#A5A5A5',
+        navy: '#0A1128',
+        'navy-dark': '#050A1F',
+        'navy-light': '#131E45',
+        gold: '#D4AF37',
+        'gold-light': '#F3E5AB',
+        cream: '#F8F9FA',
+        silver: '#8A99AD',
+        
+        // Purane colors ko naye colors se map kar diya
+        charcoal: '#0A1128', 
+        ink: '#050A1F',      
+        orange: '#D4AF37',   
+        warmwhite: '#F8F9FA',
+        concrete: '#8A99AD', 
       },
       fontFamily: {
         display: ['"Archivo"', 'sans-serif'],

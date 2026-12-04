@@ -3,12 +3,11 @@ import gsap from 'gsap';
 import { prefersReducedMotion } from '../../utils/animations';
 
 export default function CustomCursor() {
-  const dotRef = useRef(null);   // small always-visible dot
-  const ringRef = useRef(null);  // large orange disc on hover
+  const dotRef = useRef(null);
+  const ringRef = useRef(null);
   const labelRef = useRef(null);
 
   useEffect(() => {
-    // Skip on touch devices and reduced motion
     if (typeof window === 'undefined') return;
     if (prefersReducedMotion()) return;
     if (window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
@@ -18,15 +17,12 @@ export default function CustomCursor() {
     const label = labelRef.current;
     if (!dot || !ring || !label) return;
 
-    // Show custom cursor (hides OS cursor via CSS class)
     document.body.classList.add('custom-cursor-active');
 
-    // Initial state
     gsap.set(dot, { xPercent: -50, yPercent: -50, scale: 1, opacity: 1 });
     gsap.set(ring, { xPercent: -50, yPercent: -50, scale: 0, opacity: 0 });
     gsap.set(label, { opacity: 0 });
 
-    // Fast dot, slower ring → nice trailing effect
     const dotX = gsap.quickTo(dot, 'x', { duration: 0.15, ease: 'power3.out' });
     const dotY = gsap.quickTo(dot, 'y', { duration: 0.15, ease: 'power3.out' });
     const ringX = gsap.quickTo(ring, 'x', { duration: 0.5, ease: 'power3.out' });
@@ -64,7 +60,6 @@ export default function CustomCursor() {
       }
     };
 
-    // Hide when leaving the window
     const onLeave = () => {
       visible = false;
       gsap.to([dot, ring], { opacity: 0, duration: 0.3 });
@@ -92,21 +87,19 @@ export default function CustomCursor() {
 
   return (
     <>
-      {/* Small white dot — always visible on desktop */}
       <div
         ref={dotRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[9998] hidden h-2 w-2 rounded-full bg-orange md:block"
+        className="pointer-events-none fixed left-0 top-0 z-[9998] hidden h-2 w-2 rounded-full bg-gold md:block"
       />
-      {/* Large orange disc — expands over [data-cursor] elements */}
       <div
         ref={ringRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[9999] hidden h-24 w-24 items-center justify-center rounded-full bg-orange md:flex"
+        className="pointer-events-none fixed left-0 top-0 z-[9999] hidden h-24 w-24 items-center justify-center rounded-full bg-gold md:flex"
       >
         <span
           ref={labelRef}
-          className="text-center font-display text-[10px] font-bold uppercase leading-tight tracking-[0.15em] text-ink"
+          className="text-center font-display text-[10px] font-bold uppercase leading-tight tracking-[0.15em] text-navy-dark"
         />
       </div>
     </>

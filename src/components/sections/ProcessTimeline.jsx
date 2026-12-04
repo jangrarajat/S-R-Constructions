@@ -25,21 +25,7 @@ export default function ProcessTimeline() {
   useEffect(() => {
     if (!rootRef.current || prefersReducedMotion()) return;
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        lineRef.current,
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          ease: 'none',
-          transformOrigin: 'top',
-          scrollTrigger: {
-            trigger: rootRef.current,
-            start: 'top 60%',
-            end: 'bottom 60%',
-            scrub: true,
-          },
-        }
-      );
+      gsap.fromTo(lineRef.current, { scaleY: 0 }, { scaleY: 1, ease: 'none', transformOrigin: 'top', scrollTrigger: { trigger: rootRef.current, start: 'top 60%', end: 'bottom 60%', scrub: true } });
     }, rootRef);
     return () => ctx.revert();
   }, []);
@@ -47,39 +33,33 @@ export default function ProcessTimeline() {
   return (
     <section ref={scope} className="bg-ink py-24 md:py-40">
       <div ref={rootRef} className="mx-auto max-w-[1600px] px-6 md:px-10">
-        <SectionHeading
-          eyebrow="Our Process"
-          title={<>How we<br />build.</>}
-        />
+        <SectionHeading eyebrow="Our Process" title={<>How we<br />build.</>} />
         <div className="relative mt-16 md:mt-24">
-          <div className="absolute left-[7px] top-0 h-full w-px bg-warmwhite/10 md:left-1/2" />
-          <div
-            ref={lineRef}
-            className="absolute left-[7px] top-0 h-full w-px origin-top bg-orange md:left-1/2"
-          />
-          <div className="space-y-12 md:space-y-0">
+          <div className="absolute left-[7px] top-0 h-full w-px bg-cream/10 md:left-1/2" />
+          <div ref={lineRef} className="absolute left-[7px] top-0 h-full w-px origin-top bg-gold md:left-1/2" />
+          <div className="space-y-12 md:space-y-24">
             {stages.map((s, i) => (
-              <div
-                key={s.n}
-                data-reveal
-                className={`relative pl-10 md:grid md:grid-cols-2 md:gap-16 md:pl-0 ${
-                  i % 2 === 0 ? '' : 'md:[direction:rtl]'
-                }`}
-              >
-                <span className="absolute left-0 top-1 h-3 w-3 rounded-full border-2 border-orange bg-ink md:left-1/2 md:-translate-x-1/2" />
-                <div
-                  className={`md:py-12 ${
-                    i % 2 === 0 ? 'md:pr-16 md:text-right' : 'md:[direction:ltr] md:pl-16'
-                  }`}
-                >
-                  <span className="font-display text-sm font-semibold text-orange">{s.n}</span>
-                  <h3 className="mt-2 font-display text-2xl font-bold tracking-tightest text-warmwhite md:text-3xl">
-                    {s.t}
-                  </h3>
-                  <p className="mt-3 max-w-md text-sm leading-relaxed text-concrete md:ml-auto">
-                    {s.d}
-                  </p>
-                </div>
+              <div key={s.n} data-reveal className="relative grid pl-10 md:grid-cols-2 md:gap-16 md:pl-0">
+                <span className="absolute left-0 top-1 h-3 w-3 rounded-full border-2 border-gold bg-ink md:left-1/2 md:-translate-x-1/2" />
+                {i % 2 === 0 ? (
+                  <>
+                    <div className="md:pr-16 md:text-right">
+                      <span className="font-display text-sm font-semibold text-gold-glossy">{s.n}</span>
+                      <h3 className="mt-2 font-display text-2xl font-bold tracking-tightest text-cream md:text-3xl">{s.t}</h3>
+                      <p className="mt-3 max-w-md text-sm leading-relaxed text-silver md:ml-auto">{s.d}</p>
+                    </div>
+                    <div className="hidden md:block" />
+                  </>
+                ) : (
+                  <>
+                    <div className="hidden md:block" />
+                    <div className="md:pl-16">
+                      <span className="font-display text-sm font-semibold text-gold-glossy">{s.n}</span>
+                      <h3 className="mt-2 font-display text-2xl font-bold tracking-tightest text-cream md:text-3xl">{s.t}</h3>
+                      <p className="mt-3 max-w-md text-sm leading-relaxed text-silver">{s.d}</p>
+                    </div>
+                  </>
+                )}
               </div>
             ))}
           </div>

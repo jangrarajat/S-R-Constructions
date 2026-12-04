@@ -15,58 +15,27 @@ export default function FeaturedProjects() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="eyebrow mb-6" data-reveal>Selected Work</p>
-            <h2
-              className="font-display text-giant font-bold leading-[0.95] tracking-tightest text-warmwhite"
-              data-reveal
-            >
-              Projects that<br />define us.
-            </h2>
+            <h2 className="font-display text-giant font-bold leading-[0.95] tracking-tightest text-cream" data-reveal>Projects that<br />define us.</h2>
           </div>
-          <div data-reveal>
-            <Button to="/projects" variant="outline">View All Projects</Button>
-          </div>
+          <div data-reveal><Button to="/projects" variant="outline">View All Projects</Button></div>
         </div>
 
         <div className="mt-16 grid gap-6 md:mt-24 md:grid-cols-12 md:gap-8">
           {featured.map((p, i) => {
-            const layouts = [
-              'md:col-span-8 md:row-span-2',
-              'md:col-span-4',
-              'md:col-span-4',
-              'md:col-span-5',
-              'md:col-span-7',
-            ];
+            const layouts = ['md:col-span-8 md:row-span-2', 'md:col-span-4', 'md:col-span-4', 'md:col-span-5', 'md:col-span-7'];
             return (
-              <Link
-                key={p.slug}
-                to={`/projects/${p.slug}`}
-                data-reveal
-                data-cursor="View Project"
-                className={`group relative block ${layouts[i] || 'md:col-span-4'}`}
-              >
+              <Link key={p.slug} to={`/projects/${p.slug}`} data-reveal className={`group relative block ${layouts[i] || 'md:col-span-4'}`}>
                 <div className="relative overflow-hidden">
-                  <RevealImage
-                    src={p.cover}
-                    alt={p.title}
-                    className={i === 0 ? 'aspect-[16/11] w-full' : 'aspect-[4/3] w-full'}
-                    imgClassName="transition-transform duration-[1200ms] ease-out group-hover:scale-105"
-                  />
+                  <RevealImage src={p.cover} alt={p.title} className={i === 0 ? 'aspect-[16/11] w-full' : 'aspect-[4/3] w-full'} imgClassName="transition-transform duration-[1200ms] ease-out group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent opacity-70 transition-opacity group-hover:opacity-90" />
                 </div>
                 <div className="mt-4 flex items-start justify-between gap-4">
                   <div>
-                    <p className="text-xs uppercase tracking-[0.2em] text-orange">
-                      {p.categoryLabel} — {p.year}
-                    </p>
-                    <h3 className="mt-2 font-display text-2xl font-bold tracking-tightest text-warmwhite transition-colors group-hover:text-orange md:text-3xl">
-                      {p.title}
-                    </h3>
-                    <p className="mt-1 text-sm text-concrete">{p.location}</p>
+                    <p className="text-xs uppercase tracking-[0.2em] text-gold">{p.categoryLabel} — {p.year}</p>
+                    <h3 className="mt-2 font-display text-2xl font-bold tracking-tightest text-cream transition-colors group-hover:text-gold-glossy md:text-3xl">{p.title}</h3>
+                    <p className="mt-1 text-sm text-silver">{p.location}</p>
                   </div>
-                  <ArrowUpRight
-                    size={22}
-                    className="mt-1 text-warmwhite transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-orange"
-                  />
+                  <ArrowUpRight size={22} className="mt-1 text-cream transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-gold" />
                 </div>
               </Link>
             );

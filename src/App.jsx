@@ -4,7 +4,6 @@ import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import ScrollProgress from './components/ui/ScrollProgress';
 import WhatsAppButton from './components/ui/WhatsAppButton';
-import CustomCursor from './components/ui/CustomCursor';
 import PageTransition from './components/layout/PageTransition';
 import Home from './pages/Home';
 import About from './pages/About';
@@ -27,10 +26,12 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-ink font-body text-warmwhite">
+    <div className="min-h-screen bg-navy-dark font-body text-cream">
       <ScrollProgress />
       <Header />
-      <CustomCursor />
+      
+      {/* <CustomCursor /> Yahan se CustomCursor hata diya gaya hai */}
+      
       <PageTransition>
         <main>
           <Routes>

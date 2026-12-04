@@ -17,26 +17,15 @@ export default function WhyUs() {
   return (
     <section ref={scope} className="bg-ink py-24 md:py-40">
       <div className="mx-auto max-w-[1600px] px-6 md:px-10">
-        <SectionHeading
-          eyebrow="Why Atlas"
-          title={<>The details<br />are the difference.</>}
-        />
-        <div className="mt-16 grid gap-px overflow-hidden bg-warmwhite/10 md:mt-24 md:grid-cols-3">
+        <SectionHeading eyebrow="Why Atlas" title={<>The details<br />are the difference.</>} />
+        <div className="mt-16 grid gap-px overflow-hidden bg-cream/10 md:mt-24 md:grid-cols-3">
           {items.map((item) => {
             const Icon = item.icon;
             return (
-              <div
-                key={item.title}
-                data-reveal
-                className="group bg-ink p-8 transition-colors duration-500 hover:bg-charcoal md:p-10"
-              >
-                <Icon size={32} className="text-orange" strokeWidth={1.5} />
-                <h3 className="mt-8 font-display text-xl font-bold text-warmwhite md:text-2xl">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-concrete">
-                  {item.text}
-                </p>
+              <div key={item.title} data-reveal className="group bg-ink p-8 transition-colors duration-500 hover:bg-navy md:p-10">
+                <Icon size={32} className="text-gold" strokeWidth={1.5} />
+                <h3 className="mt-8 font-display text-xl font-bold text-cream md:text-2xl">{item.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-silver">{item.text}</p>
               </div>
             );
           })}

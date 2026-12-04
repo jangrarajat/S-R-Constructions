@@ -25,17 +25,19 @@ export default function Header() {
       <header
         className={`fixed left-0 top-0 z-[100] w-full transition-all duration-500 ${
           scrolled
-            ? 'border-b border-warmwhite/10 bg-ink/90 py-3 backdrop-blur-md'
-            : 'bg-gradient-to-b from-ink/80 to-transparent py-5'
+            ? // Navy Blue + Golden Glass background
+              'bg-gradient-to-r from-navy-dark/95 via-navy/95 to-navy-dark/95 backdrop-blur-2xl py-3 shadow-[0_10px_40px_-10px_rgba(212,175,55,0.15)] '
+            : // Transparent state at top
+              'bg-gradient-to-b from-navy-dark/80 to-transparent py-5'
         }`}
       >
         <div className="mx-auto flex max-w-[1600px] items-center justify-between px-6 md:px-10">
           <Link
             to="/"
-            className="font-display text-2xl font-extrabold tracking-tightest text-warmwhite"
+            className="font-display text-2xl font-extrabold tracking-tightest text-cream"
             aria-label={`${site.name} home`}
           >
-            ATLAS<span className="text-orange">.</span>
+            ATLAS<span className="text-gold-glossy">.</span>
           </Link>
 
           <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
@@ -45,7 +47,7 @@ export default function Header() {
                 to={link.to}
                 className={({ isActive }) =>
                   `nav-link font-display text-xs font-semibold uppercase tracking-[0.18em] transition-colors ${
-                    isActive ? 'active text-orange' : 'text-warmwhite/80 hover:text-warmwhite'
+                    isActive ? 'active text-gold-glossy' : 'text-cream/80 hover:text-cream'
                   }`
                 }
                 end={link.to === '/'}
@@ -58,7 +60,8 @@ export default function Header() {
           <div className="hidden items-center gap-4 lg:flex">
             <Link
               to="/contact"
-              className="border border-orange bg-orange px-6 py-3 font-display text-xs font-semibold uppercase tracking-[0.18em] text-ink transition-colors hover:bg-transparent hover:text-orange"
+              // bg-gold-glossy par hover karne se water ripple effect trigger hoga
+              className="bg-gold-glossy rounded-sm px-6 py-3 font-display text-xs font-bold uppercase tracking-[0.18em] transition-all duration-300"
             >
               Contact Us
             </Link>
@@ -66,7 +69,7 @@ export default function Header() {
 
           <button
             onClick={() => setOpen(true)}
-            className="flex h-11 w-11 items-center justify-center text-warmwhite lg:hidden"
+            className="flex  h-11 w-11 items-center justify-center text-cream lg:hidden"
             aria-label="Open menu"
           >
             <Menu size={26} />
