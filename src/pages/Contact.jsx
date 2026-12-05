@@ -49,116 +49,174 @@ export default function Contact() {
   };
 
   return (
-    <div ref={scope} className="bg-premium-gradient min-h-screen">
-      <section className="relative flex min-h-[60vh] items-end overflow-hidden bg-navy-dark pb-16 pt-48 md:min-h-[70vh] md:pb-24 md:pt-52">
+    <div ref={scope} className="bg-ink min-h-screen">
+      
+      {/* Hero Section */}
+      <section className="relative flex min-h-[60vh] items-end overflow-hidden bg-ink pb-16 pt-48 md:min-h-[70vh] md:pb-24 md:pt-52">
         <div className="absolute inset-0 z-0">
-          {!allFailed && <img key={currentSrc} src={currentSrc} alt="Contact Atlas" className={`h-full w-full object-cover transition-opacity duration-700 ${imgLoaded ? 'opacity-100' : 'opacity-0'}`} onLoad={(e) => { if (e.target.naturalWidth > 0) setImgLoaded(true); else setSrcIndex(i => i + 1); }} onError={() => setSrcIndex(i => i + 1)} />}
-          {!imgLoaded && !allFailed && <div className="absolute inset-0 animate-pulse bg-navy" />}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-dark via-navy-dark/70 to-navy-dark/30" />
+          {!allFailed && (
+            <img 
+              key={currentSrc} 
+              src={currentSrc} 
+              alt="Contact ANIVANI" 
+              className={`h-full w-full object-cover transition-opacity duration-700 ${imgLoaded ? 'opacity-100' : 'opacity-0'}`} 
+              onLoad={(e) => { if (e.target.naturalWidth > 0) setImgLoaded(true); else setSrcIndex(i => i + 1); }} 
+              onError={() => setSrcIndex(i => i + 1)} 
+            />
+          )}
+          {!imgLoaded && !allFailed && <div className="absolute inset-0 animate-pulse bg-starry" />}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/30" />
         </div>
         <div className="relative z-10 mx-auto w-full max-w-[1600px] px-6 md:px-10">
           <p className="eyebrow mb-6">Contact</p>
-          <h1 className="max-w-5xl font-display text-mega font-extrabold uppercase leading-[0.88] tracking-tightest text-cream">Let's talk.</h1>
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-silver">Tell us about your project. We respond to every inquiry within one business day.</p>
+          <h1 className="max-w-5xl font-display text-mega font-normal uppercase leading-[0.88] tracking-tightest text-buttermilk">
+            Let's talk.
+          </h1>
+          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-concrete">
+            Tell us about your project. We respond to every inquiry within one business day.
+          </p>
         </div>
       </section>
 
-      <section className="bg-premium-gradient-alt pb-24 pt-16 md:pb-40 md:pt-24">
+      {/* Form Section */}
+      <section className="bg-starry pb-24 pt-16 md:pb-40 md:pt-24">
         <div className="mx-auto grid max-w-[1600px] gap-16 px-6 md:grid-cols-12 md:px-10">
           
+          {/* Left Sidebar */}
           <div className="md:col-span-4">
             <div className="space-y-8">
               <div data-reveal>
-                <div className="flex items-center gap-3 text-gold"><Phone size={18} /><span className="font-display text-xs font-semibold uppercase tracking-[0.18em]">Phone</span></div>
-                <a href={`tel:${site.phoneHref}`} className="mt-3 block text-lg text-cream hover:text-gold">{site.phone}</a>
+                <div className="flex items-center gap-3 text-lemon">
+                  <Phone size={18} />
+                  <span className="font-display text-xs font-semibold uppercase tracking-[0.18em]">Phone</span>
+                </div>
+                <a href={`tel:${site.phoneHref}`} className="mt-3 block text-lg text-buttermilk hover:text-lemon">{site.phone}</a>
               </div>
               
               <div data-reveal>
-                <div className="flex items-center gap-3 text-gold"><Mail size={18} /><span className="font-display text-xs font-semibold uppercase tracking-[0.18em]">Email</span></div>
-                <a href={`mailto:${site.email}`} className="mt-3 block text-lg text-cream hover:text-gold">{site.email}</a>
+                <div className="flex items-center gap-3 text-lemon">
+                  <Mail size={18} />
+                  <span className="font-display text-xs font-semibold uppercase tracking-[0.18em]">Email</span>
+                </div>
+                <a href={`mailto:${site.email}`} className="mt-3 block text-lg text-buttermilk hover:text-lemon">{site.email}</a>
               </div>
               
               <div data-reveal>
-                <div className="flex items-center gap-3 text-gold"><MapPin size={18} /><span className="font-display text-xs font-semibold uppercase tracking-[0.18em]">Office</span></div>
-                <p className="mt-3 max-w-xs text-sm leading-relaxed text-silver">{site.address}</p>
+                <div className="flex items-center gap-3 text-lemon">
+                  <MapPin size={18} />
+                  <span className="font-display text-xs font-semibold uppercase tracking-[0.18em]">Office</span>
+                </div>
+                <p className="mt-3 max-w-xs text-sm leading-relaxed text-concrete">{site.address}</p>
               </div>
               
               <div data-reveal>
-                <div className="flex items-center gap-3 text-gold"><Clock size={18} /><span className="font-display text-xs font-semibold uppercase tracking-[0.18em]">Hours</span></div>
-                <p className="mt-3 text-sm text-silver">{site.hours}</p>
+                <div className="flex items-center gap-3 text-lemon">
+                  <Clock size={18} />
+                  <span className="font-display text-xs font-semibold uppercase tracking-[0.18em]">Hours</span>
+                </div>
+                <p className="mt-3 text-sm text-concrete">{site.hours}</p>
               </div>
 
+              {/* Contact Buttons */}
               <div className="flex flex-wrap gap-3 pt-4" data-reveal>
-                <a href={getWhatsAppLink()} target="_blank" rel="noopener noreferrer" className="bg-gold-glossy inline-flex items-center gap-2 px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.18em] transition-transform duration-300 hover:-translate-y-1">
+                <a 
+                  href={getWhatsAppLink()} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="bg-lemon text-ink inline-flex items-center gap-2 px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.18em] transition-all duration-300 hover:bg-buttermilk hover:-translate-y-0.5"
+                >
                   <MessageCircle size={16} /> WhatsApp
                 </a>
-                <a href={`tel:${site.phoneHref}`} className="bg-gold-glossy inline-flex items-center gap-2 px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.18em] transition-transform duration-300 hover:-translate-y-1">
+                
+                <a 
+                  href={`tel:${site.phoneHref}`} 
+                  className="bg-lemon text-ink inline-flex items-center gap-2 px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.18em] transition-all duration-300 hover:bg-buttermilk hover:-translate-y-0.5"
+                >
                   <Phone size={16} /> Call Now
                 </a>
-                <a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" className="bg-gold-glossy inline-flex items-center gap-2 px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.18em] transition-transform duration-300 hover:-translate-y-1">
+                
+                <a 
+                  href={site.socials.linkedin} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="border border-buttermilk/20 text-buttermilk inline-flex items-center gap-2 px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.18em] transition-all duration-300 hover:border-lemon hover:text-lemon hover:-translate-y-0.5"
+                >
                   <Linkedin size={16} /> LinkedIn
                 </a>
               </div>
             </div>
 
+            {/* Map */}
             <div className="mt-12 overflow-hidden" data-reveal>
-              <iframe title="Office location" src={site.mapEmbed} width="100%" height="260" style={{ border: 0, filter: 'grayscale(100%) invert(90%)' }} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+              <iframe 
+                title="Office location" 
+                src={site.mapEmbed} 
+                width="100%" 
+                height="260" 
+                style={{ border: 0, filter: 'grayscale(100%) invert(92%)' }} 
+                loading="lazy" 
+                referrerPolicy="no-referrer-when-downgrade" 
+              />
             </div>
           </div>
 
-          <div className="md:col-span-8 bg-glass-navy p-6 md:p-10">
+          {/* Right Form */}
+          <div className="md:col-span-8 border border-buttermilk/10 bg-ink/50 p-6 md:p-10">
             {submitted ? (
-              <div className="border border-gold/40 bg-gold/10 p-8">
-                <h2 className="font-display text-2xl font-bold text-cream">Thank you.</h2>
-                <p className="mt-3 text-sm leading-relaxed text-silver">Your inquiry has been received. Our team will respond within one business day.</p>
+              <div className="border border-lemon/40 bg-lemon/10 p-8">
+                <h2 className="font-display text-2xl text-buttermilk">Thank you.</h2>
+                <p className="mt-3 text-sm leading-relaxed text-concrete">Your inquiry has been received. Our team will respond within one business day.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5" noValidate data-reveal>
                 <div className="grid gap-5 md:grid-cols-2">
                   <div>
-                    <label className="mb-2 block text-xs uppercase tracking-[0.18em] text-silver">Full Name *</label>
-                    <input type="text" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full border border-cream/20 bg-transparent px-4 py-3 text-sm text-cream outline-none focus:border-gold" />
-                    {errors.name && <p className="mt-1 text-xs text-gold">{errors.name}</p>}
+                    <label className="mb-2 block text-xs uppercase tracking-[0.18em] text-concrete">Full Name *</label>
+                    <input type="text" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full border border-buttermilk/20 bg-transparent px-4 py-3 text-sm text-buttermilk outline-none focus:border-lemon" />
+                    {errors.name && <p className="mt-1 text-xs text-lemon">{errors.name}</p>}
                   </div>
                   <div>
-                    <label className="mb-2 block text-xs uppercase tracking-[0.18em] text-silver">Phone *</label>
-                    <input type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full border border-cream/20 bg-transparent px-4 py-3 text-sm text-cream outline-none focus:border-gold" />
-                    {errors.phone && <p className="mt-1 text-xs text-gold">{errors.phone}</p>}
+                    <label className="mb-2 block text-xs uppercase tracking-[0.18em] text-concrete">Phone *</label>
+                    <input type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full border border-buttermilk/20 bg-transparent px-4 py-3 text-sm text-buttermilk outline-none focus:border-lemon" />
+                    {errors.phone && <p className="mt-1 text-xs text-lemon">{errors.phone}</p>}
                   </div>
                 </div>
                 <div className="grid gap-5 md:grid-cols-2">
                   <div>
-                    <label className="mb-2 block text-xs uppercase tracking-[0.18em] text-silver">Email *</label>
-                    <input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full border border-cream/20 bg-transparent px-4 py-3 text-sm text-cream outline-none focus:border-gold" />
-                    {errors.email && <p className="mt-1 text-xs text-gold">{errors.email}</p>}
+                    <label className="mb-2 block text-xs uppercase tracking-[0.18em] text-concrete">Email *</label>
+                    <input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full border border-buttermilk/20 bg-transparent px-4 py-3 text-sm text-buttermilk outline-none focus:border-lemon" />
+                    {errors.email && <p className="mt-1 text-xs text-lemon">{errors.email}</p>}
                   </div>
                   <div>
-                    <label className="mb-2 block text-xs uppercase tracking-[0.18em] text-silver">Project Type *</label>
-                    <select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })} className="w-full border border-cream/20 bg-ink px-4 py-3 text-sm text-cream outline-none focus:border-gold">
+                    <label className="mb-2 block text-xs uppercase tracking-[0.18em] text-concrete">Project Type *</label>
+                    <select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })} className="w-full border border-buttermilk/20 bg-ink px-4 py-3 text-sm text-buttermilk outline-none focus:border-lemon">
                       <option value="">Select type</option>
                       {projectTypes.map((t) => <option key={t} value={t}>{t}</option>)}
                     </select>
-                    {errors.type && <p className="mt-1 text-xs text-gold">{errors.type}</p>}
+                    {errors.type && <p className="mt-1 text-xs text-lemon">{errors.type}</p>}
                   </div>
                 </div>
                 <div className="grid gap-5 md:grid-cols-2">
                   <div>
-                    <label className="mb-2 block text-xs uppercase tracking-[0.18em] text-silver">Project Location</label>
-                    <input type="text" value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} className="w-full border border-cream/20 bg-transparent px-4 py-3 text-sm text-cream outline-none focus:border-gold" />
+                    <label className="mb-2 block text-xs uppercase tracking-[0.18em] text-concrete">Project Location</label>
+                    <input type="text" value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} className="w-full border border-buttermilk/20 bg-transparent px-4 py-3 text-sm text-buttermilk outline-none focus:border-lemon" />
                   </div>
                   <div>
-                    <label className="mb-2 block text-xs uppercase tracking-[0.18em] text-silver">Estimated Budget</label>
-                    <select value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} className="w-full border border-cream/20 bg-ink px-4 py-3 text-sm text-cream outline-none focus:border-gold">
+                    <label className="mb-2 block text-xs uppercase tracking-[0.18em] text-concrete">Estimated Budget</label>
+                    <select value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} className="w-full border border-buttermilk/20 bg-ink px-4 py-3 text-sm text-buttermilk outline-none focus:border-lemon">
                       <option value="">Select budget</option>
                       {budgets.map((b) => <option key={b} value={b}>{b}</option>)}
                     </select>
                   </div>
                 </div>
                 <div>
-                  <label className="mb-2 block text-xs uppercase tracking-[0.18em] text-silver">Project Description</label>
-                  <textarea rows={6} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="w-full border border-cream/20 bg-transparent px-4 py-3 text-sm text-cream outline-none focus:border-gold" />
+                  <label className="mb-2 block text-xs uppercase tracking-[0.18em] text-concrete">Project Description</label>
+                  <textarea rows={6} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="w-full border border-buttermilk/20 bg-transparent px-4 py-3 text-sm text-buttermilk outline-none focus:border-lemon" />
                 </div>
-                <button type="submit" className="bg-gold-glossy inline-flex items-center gap-3 px-8 py-4 font-display text-sm font-semibold uppercase tracking-[0.12em] transition-all duration-300">
+                <button 
+                  type="submit" 
+                  className="bg-lemon text-ink inline-flex items-center gap-3 px-8 py-4 font-display text-sm font-semibold uppercase tracking-[0.12em] transition-all duration-300 hover:bg-buttermilk hover:-translate-y-0.5"
+                >
                   Send Inquiry
                 </button>
               </form>

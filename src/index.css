@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --navy: #0A1128;
-  --navy-dark: #050A1F;
-  --gold: #D4AF37;
-  --gold-light: #FDF0B0;
-  --gold-dark: #AA7C11;
-  --cream: #F8F9FA;
-  --silver: #8A99AD;
+  --starry: #032A52;
+  --ink: #01182D;
+  --buttermilk: #FFEBC6;
+  --lemon: #FDB833;
+  --gold: #B1740F;
+  --azul: #2B7BDE;
+  --concrete: #8A9BA8;
 }
 
 * {
@@ -17,114 +17,147 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-html { scroll-behavior: auto; }
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-stopped { overflow: hidden; }
+html {
+  scroll-behavior: auto;
+}
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
 
 body {
-  background-color: var(--navy-dark);
-  color: var(--cream);
+  background-color: var(--ink);
+  color: var(--buttermilk);
   font-family: 'Inter', sans-serif;
   overflow-x: hidden;
   position: relative;
 }
 
-body.no-scroll { overflow: hidden; }
+body.no-scroll {
+  overflow: hidden;
+}
 
 ::selection {
-  background-color: var(--gold-dark);
-  color: var(--cream);
+  background-color: var(--lemon);
+  color: var(--ink);
 }
 
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: var(--navy-dark); }
-::-webkit-scrollbar-thumb { background: var(--navy); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--starry);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--lemon);
+}
 
-.font-display { font-family: 'Archivo', sans-serif; }
+/* Utility classes */
+.font-display {
+  font-family: 'Playfair Display', serif;
+}
 
-.text-stroke { -webkit-text-stroke: 1px var(--cream); color: transparent; }
-
-/* GLOSSY GOLD TEXT */
-.text-gold-glossy {
-  background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.text-stroke {
+  -webkit-text-stroke: 1px var(--buttermilk);
   color: transparent;
-  display: inline-block;
 }
 
-/* GLOSSY GOLD BACKGROUND (With Liquid Water Ripple Hover) */
-.bg-gold-glossy {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 45%, #B38728 55%, #FBF5B7 100%);
-  color: var(--navy-dark) !important;
-  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
-  z-index: 1;
+.text-stroke-lemon {
+  -webkit-text-stroke: 1px var(--lemon);
+  color: transparent;
 }
-
-.bg-gold-glossy::before {
-  content: '';
-  position: absolute;
-  top: 0; left: -150%; width: 100%; height: 100%;
-  background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.6) 50%, rgba(255, 255, 255, 0) 100%);
-  transform: skewX(-25deg);
-  transition: left 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
-  z-index: -1;
-}
-
-.bg-gold-glossy:hover::before { left: 150%; }
-.bg-gold-glossy:hover { box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4); }
 
 .eyebrow {
   font-size: 0.75rem;
   letter-spacing: 0.25em;
   text-transform: uppercase;
   font-weight: 500;
-  color: var(--gold);
+  color: var(--lemon);
 }
 
-header { isolation: isolate; }
-.reveal-wrapper { overflow: hidden; position: relative; }
-.reveal-wrapper img { will-change: transform; }
+/* Reveal image wrapper */
+.reveal-wrapper {
+  overflow: hidden;
+  position: relative;
+}
 
-.nav-link { position: relative; display: inline-block; }
+.reveal-wrapper img {
+  will-change: transform;
+}
+
+/* CUSTOM CURSOR */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active * {
+    cursor: none !important;
+  }
+
+  body.custom-cursor-active input[type="text"],
+  body.custom-cursor-active input[type="email"],
+  body.custom-cursor-active input[type="tel"],
+  body.custom-cursor-active input[type="number"],
+  body.custom-cursor-active input[type="search"],
+  body.custom-cursor-active textarea {
+    cursor: text !important;
+  }
+
+  body.custom-cursor-active select,
+  body.custom-cursor-active [role="button"] {
+    cursor: none !important;
+  }
+}
+
+/* Nav link underline */
+.nav-link {
+  position: relative;
+  display: inline-block;
+}
 .nav-link::after {
   content: '';
-  position: absolute; bottom: -4px; left: 0; width: 100%; height: 1px;
-  background: linear-gradient(to right, #BF953F, #FCF6BA);
-  transform: scaleX(0); transform-origin: right;
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--lemon);
+  transform: scaleX(0);
+  transform-origin: right;
   transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1);
 }
-.nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); transform-origin: left; }
-
-/* =========================================
-   PREMIUM NAVY + GOLD GRADIENT BACKGROUNDS
-========================================= */
-
-/* Main Background with subtle Navy to Gold glowing corners */
-.bg-premium-gradient {
-  background-color: var(--navy-dark);
-  background-image: 
-    radial-gradient(circle at 15% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 85% 100%, rgba(10, 17, 40, 1) 0%, transparent 60%),
-    radial-gradient(circle at 100% 0%, rgba(19, 30, 69, 0.5) 0%, transparent 50%);
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
-/* Alternate Background for sections to create rhythm */
-.bg-premium-gradient-alt {
-  background-color: var(--navy);
-  background-image: 
-    radial-gradient(circle at 0% 100%, rgba(212, 175, 55, 0.06) 0%, transparent 50%),
-    radial-gradient(circle at 50% 50%, rgba(5, 10, 31, 1) 0%, transparent 100%);
+/* WhatsApp pulse */
+@keyframes wa-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+  50% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+}
+.wa-pulse {
+  animation: wa-pulse 2.5s ease-out infinite;
 }
 
-/* Glass effect for specific cards */
-.bg-glass-navy {
-  background: linear-gradient(135deg, rgba(19, 30, 69, 0.7) 0%, rgba(5, 10, 31, 0.9) 100%);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(212, 175, 55, 0.15);
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

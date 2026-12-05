@@ -1,61 +1,167 @@
 import { useEffect, useState } from 'react';
+import { useParams, Link, Navigate } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
+import { getProject, projects } from '../data/projects';
 import { site } from '../data/site';
-import ProcessTimeline from '../components/sections/ProcessTimeline';
-import RevealImage from '../components/ui/RevealImage';
-import CTASection from '../components/sections/CTASection';
+import Button from '../components/ui/Button';
+import Lightbox from '../components/ui/Lightbox';
 import { useRevealOnScroll } from '../hooks/useGSAPReveal';
+import CTASection from '../components/sections/CTASection';
 
-const HERO_IMAGES = ['/images/process-hero.jpg', 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=2400&q=80'];
-const IMG = 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80';
-
-export default function Process() {
+export default function ProjectDetail() {
+  const { slug } = useParams();
+  const project = getProject(slug);
   const scope = useRevealOnScroll();
-  const [srcIndex, setSrcIndex] = useState(0);
-  const [imgLoaded, setImgLoaded] = useState(false);
-  const currentSrc = HERO_IMAGES[srcIndex];
-  const allFailed = srcIndex >= HERO_IMAGES.length;
+  const [lbIndex, setLbIndex] = useState(null);
 
-  useEffect(() => { document.title = `Our Process — ${site.name}`; }, []);
+  useEffect(() => {
+    if (project) document.title = `${project.title} — ${site.name}`;
+  }, [project]);
+
+  if (!project) return <Navigate to="/projects" replace />;
+
+  const related = projects.filter((p) => p.slug !== project.slug && p.category === project.category).slice(0, 3);
+  const galleryAll = [project.hero, ...project.gallery];
 
   return (
     <div ref={scope}>
-      <section className="relative flex min-h-[60vh] items-end overflow-hidden bg-navy-dark pb-16 pt-48 md:min-h-[70vh] md:pb-24 md:pt-52">
-        <div className="absolute inset-0 z-0">
-          {!allFailed && <img key={currentSrc} src={currentSrc} alt="Process" className={`h-full w-full object-cover transition-opacity duration-700 ${imgLoaded ? 'opacity-100' : 'opacity-0'}`} onLoad={(e) => { if (e.target.naturalWidth > 0) setImgLoaded(true); else setSrcIndex(i => i + 1); }} onError={() => setSrcIndex(i => i + 1)} />}
-          {!imgLoaded && !allFailed && <div className="absolute inset-0 animate-pulse bg-navy" />}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-dark via-navy-dark/70 to-navy-dark/30" />
-        </div>
-        <div className="relative z-10 mx-auto w-full max-w-[1600px] px-6 md:px-10">
-          <p className="eyebrow mb-6">Our Process</p>
-          <h1 className="max-w-5xl font-display text-mega font-extrabold uppercase leading-[0.88] tracking-tightest text-cream">Process.</h1>
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-silver">From the first conversation to the final handover, every stage is planned, documented and measured. No surprises, no shortcuts.</p>
+      <section className="relative flex min-h-[80vh] items-end bg-ink pt-40 md:min-h-[90vh]">
+        <img src={project.hero} alt={project.title} className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/20" />
+        <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-16 md:px-10 md:pb-24">
+          <Link to="/projects" className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-lemon">
+            ← All Projects
+          </Link>
+          <p className="mt-6 text-xs uppercase tracking-[0.2em] text-buttermilk/70">
+            {project.categoryLabel} — {project.location} — {project.year}
+          </p>
+          <h1 className="mt-4 max-w-5xl font-display text-giant font-normal leading-[0.9] tracking-tightest text-buttermilk">
+            {project.title}
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-buttermilk/80">
+            {project.summary}
+          </p>
         </div>
       </section>
 
-      <section className="bg-ink py-16 md:py-24">
-        <div className="mx-auto max-w-[1600px] px-6 md:px-10"><RevealImage src={IMG} alt="Planning and design" className="aspect-[16/9] w-full" /></div>
+      <section className="bg-ink py-24 md:py-40">
+        <div className="mx-auto grid max-w-[1600px] gap-12 px-6 md:grid-cols-12 md:gap-16 md:px-10">
+          <div className="md:col-span-7">
+            <p className="eyebrow mb-6" data-reveal>Overview</p>
+            <p className="text-xl leading-relaxed text-buttermilk md:text-2xl" data-reveal>
+              {project.overview}
+            </p>
+          </div>
+          <div className="md:col-span-5">
+            <div className="border-t border-buttermilk/15 pt-8" data-reveal>
+              <h3 className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-lemon">
+                Specifications
+              </h3>
+              <dl className="mt-6 space-y-4">
+                {project.specs.map((s) => (
+                  <div key={s.label} className="flex items-baseline justify-between border-b border-buttermilk/10 pb-3">
+                    <dt className="text-sm text-concrete">{s.label}</dt>
+                    <dd className="font-display text-sm font-semibold text-buttermilk">{s.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <ProcessTimeline />
+      <section className="bg-ink pb-24 md:pb-40">
+        <div className="mx-auto grid max-w-[1600px] gap-12 px-6 md:grid-cols-2 md:gap-16 md:px-10">
+          <div data-reveal>
+            <p className="eyebrow mb-4">Challenge</p>
+            <p className="text-base leading-relaxed text-concrete">{project.challenge}</p>
+          </div>
+          <div data-reveal>
+            <p className="eyebrow mb-4">Solution</p>
+            <p className="text-base leading-relaxed text-concrete">{project.solution}</p>
+          </div>
+        </div>
+      </section>
 
       <section className="bg-ink pb-24 md:pb-40">
         <div className="mx-auto max-w-[1600px] px-6 md:px-10">
-          <h2 className="font-display text-3xl font-bold tracking-tightest text-cream md:text-5xl" data-reveal>What you can expect.</h2>
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
-            {[
-              { t: 'Weekly Reports', d: 'Progress, cost and schedule updates every Friday — with photographs.' },
-              { t: 'Single Point of Contact', d: 'One project manager, reachable, accountable, and on your side.' },
-              { t: 'Stage Inspections', d: 'Independent QA checks at every structural and services milestone.' },
-            ].map((item) => (
-              <div key={item.t} data-reveal>
-                <h3 className="font-display text-xl font-bold text-cream">{item.t}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-silver">{item.d}</p>
+          <div className="grid gap-4 md:grid-cols-2 md:gap-6">
+            {galleryAll.map((src, i) => (
+              <button
+                key={i}
+                onClick={() => setLbIndex(i)}
+                data-reveal
+                data-cursor="View"
+                className={`group relative block overflow-hidden ${i === 0 ? 'md:col-span-2' : ''}`}
+              >
+                <img
+                  src={src}
+                  alt={`${project.title} — image ${i + 1}`}
+                  decoding="async"
+                  className={`w-full object-cover transition-transform duration-700 group-hover:scale-105 ${
+                    i === 0 ? 'aspect-[16/9]' : 'aspect-[4/3]'
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-ink pb-24 md:pb-40">
+        <div className="mx-auto max-w-[1600px] px-6 md:px-10">
+          <h2 className="font-display text-3xl font-normal tracking-tightest text-buttermilk md:text-5xl" data-reveal>
+            Construction process.
+          </h2>
+          <div className="mt-12 grid gap-px bg-buttermilk/10 sm:grid-cols-2 md:grid-cols-3">
+            {project.process.map((step, i) => (
+              <div key={step} data-reveal className="bg-ink p-8">
+                <span className="font-display text-xs font-semibold text-lemon">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <h3 className="mt-3 font-display text-lg text-buttermilk">{step}</h3>
               </div>
             ))}
           </div>
         </div>
       </section>
+
+      {related.length > 0 && (
+        <section className="bg-ink pb-24 md:pb-40">
+          <div className="mx-auto max-w-[1600px] px-6 md:px-10">
+            <h2 className="font-display text-3xl font-normal tracking-tightest text-buttermilk md:text-5xl" data-reveal>
+              Related projects.
+            </h2>
+            <div className="mt-12 grid gap-8 md:grid-cols-3">
+              {related.map((p) => (
+                <Link key={p.slug} to={`/projects/${p.slug}`} data-reveal className="group block">
+                  <div className="overflow-hidden">
+                    <img
+                      src={p.cover}
+                      alt={p.title}
+                      decoding="async"
+                      className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <h3 className="mt-4 font-display text-xl text-buttermilk transition-colors group-hover:text-lemon">
+                    {p.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-concrete">{p.location}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       <CTASection />
+
+      <Lightbox
+        images={galleryAll}
+        index={lbIndex}
+        onClose={() => setLbIndex(null)}
+        onNavigate={setLbIndex}
+      />
     </div>
   );
 }

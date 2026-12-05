@@ -7,6 +7,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function useRevealOnScroll({
   selector = '[data-reveal]',
+  stagger = 0.08,
   y = 40,
   duration = 1,
   start = 'top 85%',
@@ -14,23 +15,19 @@ export function useRevealOnScroll({
   const scope = useRef(null);
 
   useEffect(() => {
-    // If reduced motion, do nothing
-    if (prefersReducedMotion()) return;
-    if (!scope.current) return;
+    if (!scope.current || prefersReducedMotion()) return;
 
-    // Create a safe context
-    const ctx = gsap.context(() => {
-      // Wait for React to finish rendering DOM elements
-      const timeout = setTimeout(() => {
-        // Re-check if scope still exists (component might have unmounted)
-        if (!scope.current) return;
+    let timer;
+    let ctx;
 
+    // Slight delay to ensure DOM is painted and ScrollTrigger has correct heights
+    timer = setTimeout(() => {
+      if (!scope.current) return;
+
+      ctx = gsap.context(() => {
         const items = scope.current.querySelectorAll(selector);
         
         items.forEach((item) => {
-          // Double check item is attached to DOM
-          if (!item) return;
-
           gsap.fromTo(
             item,
             { opacity: 0, y },
@@ -39,23 +36,31 @@ export function useRevealOnScroll({
               y: 0,
               duration,
               ease: 'power3.out',
-              scrollTrigger: {
-                trigger: item,
-                start: start,
+              scrollTrigger: { 
+                trigger: item, 
+                start, 
                 once: true,
-                invalidateOnRefresh: true,
+                // Safety fallback: if trigger fails, it will still be visible after 1 second
+                onRefresh: (self) => {
+                  if (!self.progress && self.isActive) {
+                    gsap.to(item, { opacity: 1, y: 0, duration: 0.5 });
+                  }
+                }
               },
             }
           );
         });
-      }, 100); // 100ms delay ensures DOM is stable
+      }, scope);
 
-      // Cleanup timeout on unmount
-      return () => clearTimeout(timeout);
-    }, scope);
+      // Refresh to catch newly calculated heights
+      ScrollTrigger.refresh();
+    }, 100);
 
-    return () => ctx.revert();
-  }, [selector, y, duration, start]);
+    return () => {
+      clearTimeout(timer);
+      if (ctx) ctx.revert();
+    };
+  }, [selector, stagger, y, duration, start]);
 
   return scope;
 }

@@ -40,17 +40,16 @@ export default function MobileMenu({ open, onClose }) {
   return (
     <div
       ref={rootRef}
-      // z-index 120 taaki ye Header (z-100) ke upar aaye
-      className="fixed inset-0 z-[120] hidden flex-col bg-navy-dark"
+      className="fixed inset-0 z-[90] hidden flex-col bg-ink"
       style={{ display: 'none' }}
     >
       <div className="flex items-center justify-between px-6 py-5">
-        <Link to="/" onClick={onClose} className="font-display text-2xl font-extrabold text-cream">
-          ATLAS<span className="text-gold-glossy">.</span>
+        <Link to="/" onClick={onClose} className="font-display text-2xl font-bold text-buttermilk">
+          ANIVANI<span className="text-lemon">.</span>
         </Link>
         <button
           onClick={onClose}
-          className="flex h-11 w-11 items-center justify-center text-cream transition-colors hover:text-gold"
+          className="flex h-11 w-11 items-center justify-center text-buttermilk"
           aria-label="Close menu"
         >
           <X size={28} />
@@ -66,7 +65,7 @@ export default function MobileMenu({ open, onClose }) {
             ref={(el) => (linksRef.current[i] = el)}
             className={({ isActive }) =>
               `font-display text-4xl font-bold uppercase tracking-tightest sm:text-5xl ${
-                isActive ? 'text-gold-glossy' : 'text-cream hover:text-gold'
+                isActive ? 'text-lemon' : 'text-buttermilk'
               }`
             }
             end={link.to === '/'}
@@ -76,18 +75,18 @@ export default function MobileMenu({ open, onClose }) {
         ))}
       </nav>
 
-      <div className="space-y-2 border-t border-cream/10 px-6 py-8 text-sm text-silver">
-        <a href={`tel:${site.phoneHref}`} className="block hover:text-gold">
+      <div className="space-y-2 border-t border-buttermilk/10 px-6 py-8 text-sm text-concrete">
+        <a href={`tel:${site.phoneHref}`} className="block hover:text-buttermilk">
           {site.phone}
         </a>
-        <a href={`mailto:${site.email}`} className="block hover:text-gold">
+        <a href={`mailto:${site.email}`} className="block hover:text-buttermilk">
           {site.email}
         </a>
         <a
           href={getWhatsAppLink()}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-block pt-2 font-display text-xs font-semibold uppercase tracking-[0.18em] text-gold-glossy"
+          className="inline-block pt-2 font-display text-xs font-semibold uppercase tracking-[0.18em] text-lemon"
         >
           Chat on WhatsApp →
         </a>

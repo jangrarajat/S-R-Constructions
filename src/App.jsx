@@ -1,9 +1,11 @@
 import { Routes, Route } from 'react-router-dom';
 import { useEffect } from 'react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import ScrollProgress from './components/ui/ScrollProgress';
 import WhatsAppButton from './components/ui/WhatsAppButton';
+import CustomCursor from './components/ui/CustomCursor';
 import PageTransition from './components/layout/PageTransition';
 import Home from './pages/Home';
 import About from './pages/About';
@@ -23,15 +25,18 @@ export default function App() {
 
   useEffect(() => {
     document.title = `${site.name} — ${site.tagline}`;
+    
+    // Cleanup all ScrollTriggers when the app unmounts
+    return () => {
+      ScrollTrigger.getAll().forEach(t => t.kill());
+    };
   }, []);
 
   return (
-    <div className="min-h-screen bg-navy-dark font-body text-cream">
+    <div className="min-h-screen bg-ink font-body text-buttermilk">
       <ScrollProgress />
       <Header />
-      
-      {/* <CustomCursor /> Yahan se CustomCursor hata diya gaya hai */}
-      
+      <CustomCursor />
       <PageTransition>
         <main>
           <Routes>

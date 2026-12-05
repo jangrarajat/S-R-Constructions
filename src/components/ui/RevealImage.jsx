@@ -1,23 +1,42 @@
-import { useEffect, useRef } from 'react';
-import { revealImage } from '../../utils/animations';
+import { useEffect, useRef, useState } from 'react';
+import { prefersReducedMotion } from '../../utils/animations';
 
 export default function RevealImage({ src, alt, className = '', imgClassName = '', ...rest }) {
   const wrapperRef = useRef(null);
-  const imgRef = useRef(null);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
-    revealImage(wrapperRef.current, imgRef.current);
+    if (prefersReducedMotion()) {
+      setIsLoaded(true);
+    }
   }, []);
 
   return (
-    <div ref={wrapperRef} className={`reveal-wrapper ${className}`} {...rest}>
+    <div 
+      ref={wrapperRef} 
+      className={`relative overflow-hidden ${className}`} 
+      {...rest} 
+    >
       <img
-        ref={imgRef}
         src={src}
         alt={alt}
-        loading="lazy"
-        className={`h-full w-full object-cover ${imgClassName}`}
+        decoding="async"
+        onLoad={() => setIsLoaded(true)}
+        onError={(e) => {
+          // If image fails to load, try a fallback or force show
+          e.target.style.opacity = '1';
+          setIsLoaded(true);
+        }}
+        className={`h-full w-full object-cover transition-all duration-1000 ease-out ${
+          isLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
+        } ${imgClassName}`}
+        style={{ display: 'block', minHeight: '100%', width: '100%' }}
       />
+      
+      {/* Placeholder background while loading */}
+      {!isLoaded && (
+        <div className="absolute inset-0 bg-starry/50 animate-pulse" />
+      )}
     </div>
   );
 }

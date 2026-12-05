@@ -1,16 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowDown } from 'lucide-react';
 import Button from '../ui/Button';
-import { site } from '../../data/site';
 import { prefersReducedMotion } from '../../utils/animations';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const HERO_IMAGE_SOURCES = [
-  '/images/hero.jpg',
-  'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=2400&q=80',
+  'https://images.openai.com/static-rsc-4/aUeJnw_c52YaumMzySlKvq92RGxWrFIg8BDsru5fMt1zUTG1T2oW0JLJCe0U-qrHP_ZUtVEjzJ2NL7RM1y_ddYnOTV53gcRc3w9-rmVFh3cUZJ-49IvkWze7_X0ZNeYfTjdMzeom58dyt1u6jmKhHIMq-rerczc6HKb3VXIUZeSsNcH-EUfm_9AhEsY9w9No?purpose=fullsize'
 ];
 
 export default function Hero() {
@@ -21,67 +18,142 @@ export default function Hero() {
 
   const [srcIndex, setSrcIndex] = useState(0);
   const [imgLoaded, setImgLoaded] = useState(false);
+
   const currentSrc = HERO_IMAGE_SOURCES[srcIndex];
   const allFailed = srcIndex >= HERO_IMAGE_SOURCES.length;
 
   useEffect(() => {
     if (!rootRef.current) return;
-    if (prefersReducedMotion()) {
-      gsap.set([mediaRef.current, imgRef.current], { clipPath: 'inset(0%)', scale: 1 });
-      gsap.set('[data-hero-eyebrow], [data-hero-line] > span, [data-hero-sub], [data-hero-cta] > *, [data-hero-scroll]', { opacity: 1, y: 0, yPercent: 0 });
-      return;
-    }
+    if (prefersReducedMotion()) return;
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ delay: 0.15 });
-      tl.fromTo(mediaRef.current, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.6, ease: 'power4.inOut' })
-        .fromTo(imgRef.current, { scale: 1.25 }, { scale: 1, duration: 2.2, ease: 'power3.out' }, 0)
-        .fromTo('[data-hero-eyebrow]', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, '-=0.9')
-        .fromTo('[data-hero-line] > span', { yPercent: 110 }, { yPercent: 0, duration: 1, stagger: 0.12, ease: 'power4.out' }, '-=0.6')
-        .fromTo('[data-hero-sub]', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, '-=0.5')
-        .fromTo('[data-hero-cta] > *', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.1, ease: 'power3.out' }, '-=0.4')
-        .fromTo('[data-hero-scroll]', { opacity: 0 }, { opacity: 1, duration: 0.6 }, '-=0.2');
+      const tl = gsap.timeline({ delay: 0.2 });
 
-      gsap.to(imgRef.current, { scale: 1.08, duration: 20, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2.2 });
-      gsap.to(bgRef.current, { yPercent: 18, ease: 'none', scrollTrigger: { trigger: rootRef.current, start: 'top top', end: 'bottom top', scrub: true } });
+      // Image reveal animation
+      tl.fromTo(
+        mediaRef.current,
+        { clipPath: 'inset(100% 0 0 0)' },
+        { clipPath: 'inset(0% 0 0 0)', duration: 1.5, ease: 'power4.inOut' }
+      )
+      // Text slide up (Both lines together)
+      .fromTo(
+        '[data-hero-title] > span',
+        { yPercent: 100, opacity: 0 },
+        { yPercent: 0, opacity: 1, duration: 1.2, stagger: 0.1, ease: 'power4.out' },
+        '-=1'
+      )
+      // Side texts fade in
+      .fromTo(
+        '[data-hero-fade]',
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 1, stagger: 0.1, ease: 'power3.out' },
+        '-=0.8'
+      );
+
+      // Parallax effect on scroll
+      gsap.to(bgRef.current, {
+        yPercent: 15,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: rootRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      });
     }, rootRef);
 
     return () => ctx.revert();
   }, []);
 
-  const handleError = (e) => { setImgLoaded(false); setSrcIndex((i) => i + 1); };
-  const handleLoad = (e) => { if (e?.target?.naturalWidth === 0) { handleError(e); return; } setImgLoaded(true); };
+  const handleError = () => {
+    setImgLoaded(false);
+    setSrcIndex((i) => i + 1);
+  };
+
+  const handleLoad = (e) => {
+    if (e?.target?.naturalWidth === 0) {
+      handleError();
+      return;
+    }
+    setImgLoaded(true);
+  };
 
   return (
-    <section ref={rootRef} className="relative flex min-h-[100svh] items-end overflow-hidden bg-navy-dark">
-      <div ref={bgRef} className="absolute inset-0 z-0 will-change-transform">
+    // bg-ink hata kar bg-black (pure black) kiya gaya hai taaki blue tint na aaye
+    <section ref={rootRef} className="relative flex h-[100svh] flex-col justify-between overflow-hidden bg-black">
+      
+      {/* Background Image */}
+      <div ref={bgRef} className="absolute inset-0 z-0 h-[115%] w-full will-change-transform">
         <div ref={mediaRef} className="relative h-full w-full overflow-hidden" style={{ clipPath: 'inset(0% 0 0 0)' }}>
+          {allFailed && <div className="absolute inset-0 bg-black" />}
           {!allFailed && (
-            <img key={currentSrc} ref={imgRef} src={currentSrc} alt="Construction site" className={`h-full w-full object-cover will-change-transform transition-opacity duration-700 ${imgLoaded ? 'opacity-100' : 'opacity-0'}`} onLoad={handleLoad} onError={handleError} />
+            <img
+              key={currentSrc}
+              ref={imgRef}
+              src={currentSrc}
+              alt="Modern construction"
+              className={`h-full w-full object-cover transition-opacity duration-700 ${
+                imgLoaded ? 'opacity-100' : 'opacity-0'
+              }`}
+              fetchPriority="high"
+              decoding="async"
+              onLoad={handleLoad}
+              onError={handleError}
+            />
           )}
-          {!imgLoaded && !allFailed && <div className="absolute inset-0 animate-pulse bg-navy" />}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-dark via-navy-dark/60 to-navy-dark/30" />
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(5,10,31,0.7)_100%)]" />
+          
+          {/* Overlays ko hata kar sirf ek light black gradient rakha hai taaki text padhne me aaye aur blue tint na ho */}
+          <div className="pointer-events-none absolute inset-0 bg-black/40" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/60" />
         </div>
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1600px] px-6 pb-20 pt-48 md:px-10 md:pb-28 md:pt-52">
-        <p data-hero-eyebrow className="eyebrow mb-6">{site.name} — Est. {site.founded}</p>
-        <h1 className="font-display font-extrabold uppercase leading-[0.88] tracking-tightest text-cream">
-          <span data-hero-line className="block overflow-hidden"><span className="block text-mega">Building</span></span>
-          <span data-hero-line className="block overflow-hidden"><span className="block text-mega">Tomorrow<span className="text-gold-glossy">.</span></span></span>
-        </h1>
-        <p data-hero-sub className="mt-8 max-w-xl text-base leading-relaxed text-cream/70 md:text-lg">{site.description}</p>
-        <div data-hero-cta className="mt-10 flex flex-wrap gap-4">
-          <Button to="/projects" variant="solid" className='rounded-sm'>Explore Our Projects</Button>
-          <Button to="/contact" variant="outline" className='rounded-sm'>Start Your Project</Button>
+      {/* Main Content Area */}
+      <div className="relative z-10 flex flex-1 flex-col justify-center px-6 pt-20 md:px-12 lg:px-16">
+        <div className="mx-auto w-full max-w-[1600px]">
+          
+          <h1 
+            data-hero-title 
+            className="font-display font-bold uppercase leading-[0.85] tracking-tightest text-buttermilk"
+          >
+            <span className="block overflow-hidden py-2">
+              <span className="block text-[13vw] md:text-[11vw] lg:text-[10vw]">
+                Architecture
+              </span>
+            </span>
+            <span className="block overflow-hidden py-2">
+              <span className="block text-[13vw] text-lemon md:text-[11vw] lg:text-[10vw]">
+                is forever.
+              </span>
+            </span>
+          </h1>
+
         </div>
       </div>
 
-      <div data-hero-scroll className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-cream/60">
-        <span className="font-display text-[10px] uppercase tracking-[0.3em]">Scroll</span>
-        <ArrowDown size={16} className="animate-bounce text-gold" />
+      {/* Bottom Info Bar */}
+      <div className="relative z-10 w-full px-6 pb-8 md:px-12 lg:px-16">
+        <div className="mx-auto flex w-full max-w-[1600px] flex-col justify-between gap-8 md:flex-row md:items-end">
+          
+          {/* Left: Est Date */}
+          <div data-hero-fade className="text-sm font-medium tracking-widest text-buttermilk/60 uppercase">
+            EST // {new Date().getFullYear() - 20}
+          </div>
+
+          {/* Right: Paragraph & Button */}
+          <div data-hero-fade className="flex flex-col items-start gap-6 md:items-end md:text-right">
+            <p className="max-w-xs text-sm leading-relaxed text-buttermilk/80 md:text-base">
+              We create places that deserve to be called home. Engineering exceptional spaces through innovation.
+            </p>
+            <Button to="/projects" variant="solid" className="bg-lemon text-ink hover:bg-buttermilk">
+              Explore Projects
+            </Button>
+          </div>
+
+        </div>
       </div>
+      
     </section>
   );
 }

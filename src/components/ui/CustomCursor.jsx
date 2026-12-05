@@ -90,7 +90,7 @@ export default function CustomCursor() {
       <div
         ref={dotRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[9998] hidden h-2 w-2 rounded-full bg-gold md:block"
+        className="pointer-events-none fixed left-0 top-0 z-[9998] hidden h-2 w-2 rounded-full bg-lemon md:block"
       />
       <div
         ref={ringRef}
@@ -99,7 +99,7 @@ export default function CustomCursor() {
       >
         <span
           ref={labelRef}
-          className="text-center font-display text-[10px] font-bold uppercase leading-tight tracking-[0.15em] text-navy-dark"
+          className="text-center font-display text-[10px] font-bold uppercase leading-tight tracking-[0.15em] text-buttermilk"
         />
       </div>
     </>

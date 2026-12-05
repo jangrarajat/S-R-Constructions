@@ -4,23 +4,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        navy: '#0A1128',
-        'navy-dark': '#050A1F',
-        'navy-light': '#131E45',
-        gold: '#D4AF37',
-        'gold-light': '#F3E5AB',
-        cream: '#F8F9FA',
-        silver: '#8A99AD',
-        
-        // Purane colors ko naye colors se map kar diya
-        charcoal: '#0A1128', 
-        ink: '#050A1F',      
-        orange: '#D4AF37',   
-        warmwhite: '#F8F9FA',
-        concrete: '#8A99AD', 
+        'starry': '#032A52',    
+        'buttermilk': '#FFEBC6',
+        'lemon': '#FDB833',     
+        'gold': '#B1740F',      
+        'azul': '#2B7BDE',      
+        ink: '#01182D',         
+        charcoal: '#032A52',    
+        warmwhite: '#FFEBC6',   
+        concrete: '#8A9BA8',    
       },
       fontFamily: {
-        display: ['"Archivo"', 'sans-serif'],
+        display: ['"Archivo"', 'sans-serif'], // Wapas Archivo par set kiya
         body: ['"Inter"', 'sans-serif'],
       },
       fontSize: {
