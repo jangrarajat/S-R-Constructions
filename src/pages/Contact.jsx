@@ -3,6 +3,9 @@ import { site, getWhatsAppLink } from '../data/site';
 import { useRevealOnScroll } from '../hooks/useGSAPReveal';
 import { Phone, Mail, MapPin, Clock, Linkedin, MessageCircle } from 'lucide-react';
 
+// Web3Forms Access Key
+const WEB3FORMS_ACCESS_KEY = '9f0fd2c3-d6b6-44e5-913e-16a6285a9947';
+
 const HERO_IMAGES = [
   '/images/contact-hero.jpg', 
   'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=2400&q=80'
@@ -18,6 +21,7 @@ const budgets = ['Under ₹50L', '₹50L – ₹1Cr', '₹1Cr – ₹5Cr', '₹5
 export default function Contact() {
   const scope = useRevealOnScroll();
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [form, setForm] = useState({ name: '', phone: '', email: '', type: '', location: '', budget: '', description: '' });
   const [errors, setErrors] = useState({});
 
@@ -38,13 +42,47 @@ export default function Contact() {
     return e;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const errs = validate();
     setErrors(errs);
+    
     if (Object.keys(errs).length === 0) {
-      setSubmitted(true);
-      setForm({ name: '', phone: '', email: '', type: '', location: '', budget: '', description: '' });
+      setIsSubmitting(true);
+      
+      try {
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: `New Project Inquiry from ${form.name}`,
+            from_name: form.name,
+            phone: form.phone,
+            email: form.email,
+            project_type: form.type,
+            location: form.location,
+            budget: form.budget,
+            description: form.description,
+          })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          setSubmitted(true);
+          setForm({ name: '', phone: '', email: '', type: '', location: '', budget: '', description: '' });
+        } else {
+          alert(result.message || "Something went wrong. Please try again.");
+        }
+      } catch (error) {
+        alert("Network error. Please check your internet connection.");
+      } finally {
+        setIsSubmitting(false);
+      }
     }
   };
 
@@ -90,7 +128,10 @@ export default function Contact() {
                   <Phone size={18} />
                   <span className="font-display text-xs font-semibold uppercase tracking-[0.18em]">Phone</span>
                 </div>
-                <a href={`tel:${site.phoneHref}`} className="mt-3 block text-lg text-buttermilk hover:text-lemon">{site.phone}</a>
+                <div className="flex flex-col gap-1 mt-3">
+                  <a href={`tel:${site.phone}`} className="block text-lg text-buttermilk hover:text-lemon">{site.phone}</a>
+                  <a href={`tel:${site.phoneHref}`} className="block text-lg text-buttermilk hover:text-lemon">+91 {site.phoneHref.replace('+91', '')}</a>
+                </div>
               </div>
               
               <div data-reveal>
@@ -215,9 +256,10 @@ export default function Contact() {
                 </div>
                 <button 
                   type="submit" 
-                  className="bg-lemon text-ink inline-flex items-center gap-3 px-8 py-4 font-display text-sm font-semibold uppercase tracking-[0.12em] transition-all duration-300 hover:bg-buttermilk hover:-translate-y-0.5"
+                  disabled={isSubmitting}
+                  className="bg-lemon text-ink inline-flex items-center gap-3 px-8 py-4 font-display text-sm font-semibold uppercase tracking-[0.12em] transition-all duration-300 hover:bg-buttermilk hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  Send Inquiry
+                  {isSubmitting ? 'Sending...' : 'Send Inquiry'}
                 </button>
               </form>
             )}

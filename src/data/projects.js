@@ -10,15 +10,15 @@ export const categories = [
 
 export const projects = [
   {
-    slug: 'the-vertica-tower',
-    title: 'The Vertica Tower',
+    slug: 'havells-india-ltd.',
+    title: 'Havells India Ltd.',
     category: 'commercial',
     categoryLabel: 'Commercial',
     location: 'Bandra Kurla Complex, Mumbai',
     year: 2023,
     size: 'Landscape',
-    hero: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=80',
-    cover: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=80',
+    hero: 'https://res.cloudinary.com/dobxire9c/image/upload/v1796490481/PhotoshopExtension_Image_6_lhee7h.png',
+    cover: 'https://res.cloudinary.com/dobxire9c/image/upload/v1796490481/PhotoshopExtension_Image_6_lhee7h.png',
     summary:
       'A 28-storey Grade-A office tower with a double-skin facade that cuts solar gain by 34% without sacrificing daylight.',
     overview:
@@ -42,15 +42,15 @@ export const projects = [
     ],
   },
   {
-    slug: 'villa-monolith',
-    title: 'Villa Monolith',
+    slug: 'shapoorji-pallonji-company',
+    title: 'Shapoorji pallonji company',
     category: 'residential',
     categoryLabel: 'Residential',
     location: 'Alibaug, Maharashtra',
     year: 2022,
     size: 'Portrait',
-    hero: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80',
-    cover: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
+    hero: 'https://srconstructions.net/Image52.png',
+    cover: 'https://srconstructions.net/Image52.png',
     summary:
       'A weekend home in board-formed concrete that emerges from the landscape rather than sitting on it.',
     overview:
@@ -73,15 +73,15 @@ export const projects = [
     ],
   },
   {
-    slug: 'meridian-logistics-park',
-    title: 'Meridian Logistics Park',
+    slug: 'dwarka-golf-course',
+    title: 'Dwarka Golf Course',
     category: 'industrial',
     categoryLabel: 'Industrial',
     location: 'Bhiwandi, Maharashtra',
     year: 2023,
     size: 'Landscape',
-    hero: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=2000&q=80',
-    cover: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1400&q=80',
+    hero: 'https://srconstructions.net/Image57.png',
+    cover: 'https://srconstructions.net/Image57.png',
     summary:
       'A 9-acre logistics hub with 32,000 sq.m of warehousing, engineered for 24-hour operations.',
     overview:
@@ -104,15 +104,15 @@ export const projects = [
     ],
   },
   {
-    slug: 'the-foundry-loft',
-    title: 'The Foundry Loft',
+    slug: 'rainbow-childrens-medicare',
+    title: 'Rainbow Childrens Medicare',
     category: 'renovation',
     categoryLabel: 'Renovation',
     location: 'Lower Parel, Mumbai',
     year: 2021,
     size: 'Portrait',
-    hero: 'https://images.unsplash.com/photo-1503389152951-9f343605f61e?auto=format&fit=crop&w=2000&q=80',
-    cover: 'https://images.unsplash.com/photo-1503389152951-9f343605f61e?auto=format&fit=crop&w=1200&q=80',
+    hero: 'https://srconstructions.net/Image58.png',
+    cover: 'https://srconstructions.net/Image58.png',
     summary:
       'A 1920s textile mill converted into a creative workspace, retaining its industrial bones.',
     overview:

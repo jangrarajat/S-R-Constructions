@@ -6,13 +6,13 @@ export const site = {
   description:
     'We transform ambitious ideas into extraordinary structures through precision, innovation and uncompromising quality.',
   founded: 2004,
-  phone: '+91 98765 43210', // Update your number here
-  phoneHref: '+919876543210',
-  whatsappNumber: '919876543210', // country code + number, no symbols
+  phone: '+919694989154', // Update your number here
+  phoneHref: '+919821469858',
+  whatsappNumber: '+919694989154', // country code + number, no symbols
   whatsappMessage:
     'Hello, I am interested in your construction services.',
-  email: 'hello@anivaniinfra.example', // Update your email here
-  address: 'Plot 42, Architectural District, Bandra Kurla Complex, Mumbai 400051, India',
+  email: 'info@anivaniinfra.com', // Update your email here
+  address: '3rd floor, 427/38, rajiv colony/ hans enclave , gurugram , haryana 122001',
   hours: 'Mon – Sat: 9:00 AM – 7:00 PM',
   socials: {
     linkedin: 'https://linkedin.com',
@@ -20,7 +20,7 @@ export const site = {
     instagram: 'https://instagram.com',
   },
   mapEmbed:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.040!2d72.865!3d19.065!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDAzJzU0LjAiTiA3MsKwNTEnNTQuMCJF!5e0!3m2!1sen!2sin!4v1700000000000',
+    "https://www.google.com/maps/place/28%C2%B026'51.5%22N+77%C2%B001'14.0%22E/@28.4472723,77.0130275,15.49z/data=!4m4!3m3!8m2!3d28.4476261!4d77.020546?hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
 };
 
 export const navLinks = [
