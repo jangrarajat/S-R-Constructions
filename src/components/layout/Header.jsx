@@ -22,8 +22,11 @@ export default function Header() {
 
   return (
     <>
+      {/* Hide the entire header when the mobile menu is open */}
       <header
         className={`fixed left-0 top-0 z-[100] w-full transition-all duration-500 ${
+          open ? 'opacity-0 pointer-events-none' : 'opacity-100'
+        } ${
           scrolled
             ? 'border-b border-buttermilk/10 bg-ink/90 py-3 backdrop-blur-md'
             : 'bg-gradient-to-b from-ink/80 to-transparent py-5'

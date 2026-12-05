@@ -38,18 +38,21 @@ export default function MobileMenu({ open, onClose }) {
   }, [open]);
 
   return (
+    // Z-index badha kar 110 kar diya taaki Header (100) ke upar dikhe
     <div
       ref={rootRef}
-      className="fixed inset-0 z-[90] hidden flex-col bg-ink"
+      className="fixed inset-0 z-[110] hidden flex-col bg-ink"
       style={{ display: 'none' }}
     >
       <div className="flex items-center justify-between px-6 py-5">
         <Link to="/" onClick={onClose} className="font-display text-2xl font-bold text-buttermilk">
           ANIVANI<span className="text-lemon">.</span>
         </Link>
+        
+        {/* Close Button (X) */}
         <button
           onClick={onClose}
-          className="flex h-11 w-11 items-center justify-center text-buttermilk"
+          className="flex h-11 w-11 items-center justify-center text-buttermilk hover:text-lemon transition-colors"
           aria-label="Close menu"
         >
           <X size={28} />
