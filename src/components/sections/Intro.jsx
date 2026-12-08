@@ -4,8 +4,15 @@ import RevealImage from '../ui/RevealImage';
 import { useRevealOnScroll } from '../../hooks/useGSAPReveal';
 import { site } from '../../data/site';
 
-// High-quality construction image
 const INTRO_IMG = 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80';
+
+// Yeh function paragraph ke har word ko Title Case me badal dega
+const toTitleCase = (str) => {
+  return str.replace(/\w\S*/g, (txt) => txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase());
+};
+
+// Aapka paragraph yahan hai
+const paragraphText = "We deliver residential, commercial and industrial projects across India. Our in-house team of architects, engineers and craftsmen work as one — because great buildings are never the product of a single discipline.";
 
 export default function Intro() {
   const scope = useRevealOnScroll();
@@ -32,11 +39,8 @@ export default function Intro() {
             We build with intent. Every line drawn, every load calculated, every finish chosen — <span className="text-lemon">deliberate.</span>
           </h2>
           
-          <p className="mt-8 max-w-xl text-base leading-relaxed text-concrete md:text-lg uppercase" data-reveal>
-            At <span className="text-buttermilk font-semibold">{site.name}</span>, we deliver residential, commercial and
-            industrial projects across India. Our in-house team of architects,
-            engineers and craftsmen work as one — because great buildings are
-            never the product of a single discipline.
+          <p className="mt-8 max-w-xl text-base leading-relaxed text-concrete md:text-lg" data-reveal>
+            At <span className="text-buttermilk font-semibold">{site.name}</span>, {toTitleCase(paragraphText)}
           </p>
 
           <div className="mt-12 flex flex-col md:flex-row md:items-center gap-10" data-reveal>

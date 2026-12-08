@@ -3,6 +3,12 @@ import { Instagram, Linkedin, Facebook, ArrowUpRight } from 'lucide-react';
 import { navLinks, site } from '../../data/site';
 import { services } from '../../data/services';
 
+// Title Case Function
+const toTitleCase = (str) => {
+  if (!str) return '';
+  return str.replace(/\w\S*/g, (txt) => txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase());
+};
+
 export default function Footer() {
   return (
     <footer className="border-t border-buttermilk/10 bg-ink">
@@ -64,7 +70,8 @@ export default function Footer() {
               <li>
                 <a href={`mailto:${site.email}`} className="transition hover:text-buttermilk">{site.email}</a>
               </li>
-              <li className="leading-relaxed uppercase">{site.address}</li>
+              {/* Applied Title Case Here */}
+              <li className="leading-relaxed">{toTitleCase(site.address)}</li>
               <li className="leading-relaxed">{site.hours}</li>
             </ul>
             <Link
