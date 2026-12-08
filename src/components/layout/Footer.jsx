@@ -64,7 +64,7 @@ export default function Footer() {
               <li>
                 <a href={`mailto:${site.email}`} className="transition hover:text-buttermilk">{site.email}</a>
               </li>
-              <li className="leading-relaxed">{site.address}</li>
+              <li className="leading-relaxed uppercase">{site.address}</li>
               <li className="leading-relaxed">{site.hours}</li>
             </ul>
             <Link

@@ -32,7 +32,7 @@ export default function Intro() {
             We build with intent. Every line drawn, every load calculated, every finish chosen — <span className="text-lemon">deliberate.</span>
           </h2>
           
-          <p className="mt-8 max-w-xl text-base leading-relaxed text-concrete md:text-lg" data-reveal>
+          <p className="mt-8 max-w-xl text-base leading-relaxed text-concrete md:text-lg uppercase" data-reveal>
             At <span className="text-buttermilk font-semibold">{site.name}</span>, we deliver residential, commercial and
             industrial projects across India. Our in-house team of architects,
             engineers and craftsmen work as one — because great buildings are
