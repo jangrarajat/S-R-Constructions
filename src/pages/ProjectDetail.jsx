@@ -8,6 +8,21 @@ import Lightbox from '../components/ui/Lightbox';
 import { useRevealOnScroll } from '../hooks/useGSAPReveal';
 import CTASection from '../components/sections/CTASection';
 
+// Major Projects Data (Added here as well)
+const majorProjectsData = [
+  { id: '01', name: 'Aishani Constructions Pvt. Ltd. C/O Havells India Ltd., Alwar, Rajasthan (VDF Flooring Work)', year: '2021-22' },
+  { id: '02', name: 'Aishani Constructions Pvt. Ltd. C/O QRG Hospital, Faridabad, Haryana (Room Addition, Alteration, Waterproofing, Plaster, Painting Work)', year: '2022-23' },
+  { id: '03', name: 'Taj Hotels, Diplomatic Enclave, New Delhi (New Toilet, Waterproofing, Plaster Repair, Painting and Outer Development Work)', year: '2022-23' },
+  { id: '04', name: 'SGDC India Ltd. C/O Delhi Development Authority, Dwarka, Delhi (Cart Path Work and Misc. Work)', year: '2022-23 / 2023-24' },
+  { id: '05', name: 'Shapoorji Pallonji and Co. Pvt. Ltd. C/O Indian Oil Technology Development Center (VDF Flooring Work)', year: '2023-24' },
+  { id: '06', name: 'Rainbow Children’s Medicare Ltd., Gurugram, Haryana (Sheet Barricading Work at Sector-44, 56)', year: '2023-24' },
+  { id: '07', name: 'JRG Automotive Industries Pvt. Ltd., Bawal, Rewari, Haryana (Industrial Growth Center - Phase II)', year: '2024-25' },
+  { id: '08', name: 'Golf Design India C/O Karma Lakeland, NH-48, Sector-80, Gurgaon, Haryana', year: '2024-25' },
+  { id: '09', name: 'Karma Lakeland’s Pvt. Ltd., NH-48, Sector-80, Gurgaon, Haryana (On Going Project)', year: '2024-25' },
+  { id: '10', name: 'Rainbow Children’s Medicare Ltd., Gurugram, Haryana (Height Extension of Sheet Barricading Work at Sector-44, 56)', year: '2024-25' },
+  { id: '11', name: 'Aishani Constructions Pvt. Ltd. C/O Havells India Ltd., Alwar, Rajasthan (Preparation of Site Grade with Paver Work)', year: '2025-26' },
+];
+
 export default function ProjectDetail() {
   const { slug } = useParams();
   const project = getProject(slug);
@@ -25,6 +40,7 @@ export default function ProjectDetail() {
 
   return (
     <div ref={scope}>
+      {/* Hero */}
       <section className="relative flex min-h-[80vh] items-end bg-ink pt-40 md:min-h-[90vh]">
         <img src={project.hero} alt={project.title} className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/20" />
@@ -44,6 +60,7 @@ export default function ProjectDetail() {
         </div>
       </section>
 
+      {/* Overview & Specs */}
       <section className="bg-ink py-24 md:py-40">
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 md:grid-cols-12 md:gap-16 md:px-10">
           <div className="md:col-span-7">
@@ -70,6 +87,7 @@ export default function ProjectDetail() {
         </div>
       </section>
 
+      {/* Challenge & Solution */}
       <section className="bg-ink pb-24 md:pb-40">
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 md:grid-cols-2 md:gap-16 md:px-10">
           <div data-reveal>
@@ -83,6 +101,7 @@ export default function ProjectDetail() {
         </div>
       </section>
 
+      {/* Gallery */}
       <section className="bg-ink pb-24 md:pb-40">
         <div className="mx-auto max-w-[1600px] px-6 md:px-10">
           <div className="grid gap-4 md:grid-cols-2 md:gap-6">
@@ -108,6 +127,7 @@ export default function ProjectDetail() {
         </div>
       </section>
 
+      {/* Construction Process */}
       <section className="bg-ink pb-24 md:pb-40">
         <div className="mx-auto max-w-[1600px] px-6 md:px-10">
           <h2 className="font-display text-3xl font-normal tracking-tightest text-buttermilk md:text-5xl" data-reveal>
@@ -126,8 +146,56 @@ export default function ProjectDetail() {
         </div>
       </section>
 
+      {/* NEW: Major Projects Section (Added Here) */}
+      <section className="border-t border-buttermilk/10 bg-starry py-24 md:py-32">
+        <div className="mx-auto max-w-[1600px] px-6 md:px-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+            <div>
+              <p className="eyebrow mb-4 text-lemon">Execution Portfolio</p>
+              <h2 className="font-display text-4xl font-normal text-buttermilk md:text-5xl">
+                Major Projects.
+              </h2>
+            </div>
+            <p className="max-w-md text-sm leading-relaxed text-concrete">
+              A detailed overview of our execution capabilities, showcasing our commitment to quality across diverse sectors and clients.
+            </p>
+          </div>
+
+          <div className="w-full">
+            {/* Header Row (Hidden on Mobile) */}
+            <div className="hidden border-b border-buttermilk/20 pb-4 md:grid md:grid-cols-12 md:gap-6">
+              <div className="md:col-span-2 font-display text-xs font-semibold uppercase tracking-widest text-lemon">S.No.</div>
+              <div className="md:col-span-8 font-display text-xs font-semibold uppercase tracking-widest text-lemon">Nature of Work / Client</div>
+              <div className="md:col-span-2 font-display text-xs font-semibold uppercase tracking-widest text-lemon text-right">Year</div>
+            </div>
+
+            {/* List Rows */}
+            <div className="flex flex-col">
+              {majorProjectsData.map((project) => (
+                <div 
+                  key={project.id}
+                  data-reveal
+                  className="group grid grid-cols-1 gap-2 border-b border-buttermilk/10 py-6 transition-colors duration-300 hover:bg-ink/50 md:grid-cols-12 md:items-center md:gap-6 md:py-8 md:px-4 md:-mx-4"
+                >
+                  <div className="md:col-span-2 font-display text-lg text-buttermilk/50 transition-colors group-hover:text-lemon">
+                    {project.id}
+                  </div>
+                  <div className="md:col-span-8 text-base font-medium leading-relaxed text-buttermilk">
+                    {project.name}
+                  </div>
+                  <div className="md:col-span-2 text-sm font-semibold tracking-wider text-concrete md:text-right">
+                    {project.year}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Related Projects */}
       {related.length > 0 && (
-        <section className="bg-ink pb-24 md:pb-40">
+        <section className="bg-ink pb-24 md:pb-40 pt-24 border-t border-buttermilk/10">
           <div className="mx-auto max-w-[1600px] px-6 md:px-10">
             <h2 className="font-display text-3xl font-normal tracking-tightest text-buttermilk md:text-5xl" data-reveal>
               Related projects.

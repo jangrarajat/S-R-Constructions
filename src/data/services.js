@@ -1,108 +1,123 @@
-
 export const services = [
   {
-    slug: 'residential-construction',
-    title: 'Residential Construction',
-    short: 'Bespoke homes engineered for the way you live — from foundations to finishes.',
-    image:
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80',
-    description:
-      'We craft residences that balance architectural ambition with structural rigour. Every home is delivered with obsessive attention to detail, from the slab to the skirting.',
-    scope: ['Custom villas & bungalows', 'Multi-family apartments', 'Luxury farmhouses', 'Turnkey interiors'],
-    benefits: ['Dedicated project architect', 'Fixed-price contracts', 'Weekly progress reports', '10-year structural warranty'],
-    approach:
-      'We begin with your lifestyle brief, then translate it into a spatial language. Engineering, MEP and finishing teams work in parallel to compress timelines without compromise.',
+    slug: 'structural-engineering',
+    title: 'Structural Engineering',
+    short: 'Designing strong and reliable structures that ensure safety, stability, and long-lasting performance for every project.',
+    image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80',
+    description: 'Our structural engineering team combines deep technical knowledge with innovative design to create structures that stand the test of time. We ensure every beam, column, and foundation is engineered for maximum safety and performance.',
+    scope: ['Structural Analysis', 'Foundation Design', 'Seismic Retrofitting', 'Steel & Concrete Detailing'],
+    benefits: ['Certified Safety Standards', 'Optimized Material Usage', 'Long-term Durability', 'Compliance with Codes'],
+    approach: 'We use advanced BIM modeling and stress analysis software to simulate real-world conditions, ensuring your structure is prepared for anything.',
   },
   {
-    slug: 'commercial-construction',
-    title: 'Commercial Construction',
-    short: 'Workspaces, retail and hospitality builds that perform as hard as they look.',
-    image:
-      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80',
-    description:
-      'From boutique retail to Grade-A office towers, we build commercial spaces optimised for footfall, efficiency and long-term asset value.',
-    scope: ['Office buildings', 'Retail & malls', 'Hotels & hospitality', 'Mixed-use developments'],
-    benefits: ['Fast-track scheduling', 'LEED-aligned delivery', 'Tenant coordination', 'Post-handover support'],
-    approach:
-      'We model the build in 5D before breaking ground — cost, schedule and services integrated into a single source of truth.',
+    slug: 'mechanical-engineering',
+    title: 'Mechanical Engineering',
+    short: 'Providing advanced mechanical solutions that improve efficiency, functionality, and sustainability in construction projects.',
+    image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1600&q=80',
+    description: 'From HVAC systems to complex industrial machinery installation, we deliver mechanical solutions that are efficient and sustainable.',
+    scope: ['HVAC Systems', 'Plumbing & Drainage', 'Fire Protection Systems', 'Industrial Machinery Setup'],
+    benefits: ['Energy Efficiency', 'Sustainable Systems', 'Reduced Operational Costs', 'Precision Installation'],
+    approach: 'Our approach focuses on integrating mechanical systems seamlessly into the architectural envelope without compromising on aesthetics or performance.',
   },
   {
-    slug: 'industrial-construction',
-    title: 'Industrial Construction',
-    short: 'Heavy-duty facilities built for uptime, safety and scale.',
-    image:
-      'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1600&q=80',
-    description:
-      'Warehouses, plants and logistics hubs engineered for operational resilience. We understand that in industry, every hour of downtime has a price.',
-    scope: ['Warehouses & logistics', 'Manufacturing plants', 'Cold storage', 'Process facilities'],
-    benefits: ['PEB & RCC expertise', 'Statutory compliance', 'Fire & safety integration', 'Commissioning support'],
-    approach:
-      'Process-first planning. We design around your production flow, not the other way around.',
+    slug: 'electrical-engineering',
+    title: 'Electrical Engineering',
+    short: 'Delivering safe, modern, energy-efficient electrical systems that power residential, commercial, and industrial spaces.',
+    image: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1600&q=80',
+    description: 'We design and install robust electrical infrastructure, including smart building automation, high-voltage distribution, and renewable energy integration.',
+    scope: ['Power Distribution', 'Smart Lighting', 'Solar Integration', 'Building Automation Systems'],
+    benefits: ['Enhanced Safety', 'Future-proof Technology', 'Energy Savings', 'Reliable Uptime'],
+    approach: 'Safety and reliability are at the core. We use premium materials and adhere to strict international safety standards for every circuit we design.',
   },
   {
-    slug: 'infrastructure-development',
-    title: 'Infrastructure Development',
-    short: 'Roads, bridges and public works delivered to civic standards.',
-    image:
-      'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=80',
-    description:
-      'Civic and private infrastructure built with an eye on the next fifty years — resilient, maintainable and delivered on programme.',
-    scope: ['Roads & highways', 'Bridges & flyovers', 'Water & drainage', 'Urban landscaping'],
-    benefits: ['Government-approved QA', 'Traffic management planning', 'Monsoon-resilient design', 'Asset lifecycle costing'],
-    approach:
-      'We plan for public disruption first, then engineering. Communities are stakeholders, not obstacles.',
-  },
-  {
-    slug: 'architectural-design',
-    title: 'Architectural Design',
-    short: 'Concept to construction drawings — architecture that earns its place.',
-    image:
-      'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80',
-    description:
-      'An in-house studio of architects and visualisers who design with buildability in mind. No beautiful drawings that cannot be built.',
-    scope: ['Concept design', '3D visualisation', 'Working drawings', 'Approvals & liaison'],
-    benefits: ['Design-build synergy', 'VR walkthroughs', 'Material palettes', 'Municipal approvals'],
-    approach:
-      'Design is a conversation between site, brief and budget. We hold all three in tension until the right answer emerges.',
-  },
-  {
-    slug: 'renovation-remodeling',
-    title: 'Renovation & Remodeling',
-    short: 'Transform existing structures with surgical precision.',
-    image:
-      'https://images.unsplash.com/photo-1503389152951-9f343605f61e?auto=format&fit=crop&w=1600&q=80',
-    description:
-      'We retrofit, extend and reimagine buildings — often while they remain occupied. Sensitive to structure, neighbours and schedule.',
-    scope: ['Structural retrofits', 'Heritage restoration', 'Extensions', 'Facade upgrades'],
-    benefits: ['Occupied-site expertise', 'Dust & noise control', 'Structural audits', 'Phased handovers'],
-    approach:
-      'We survey before we promise. Every renovation begins with a structural and services audit so scope is grounded in reality.',
-  },
-  {
-    slug: 'interior-construction',
-    title: 'Interior Construction',
-    short: 'Millwork, joinery and finishes executed to showroom tolerance.',
-    image:
-      'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=80',
-    description:
-      'Interiors are where construction becomes craft. Our joinery shop and site teams deliver tolerances measured in millimetres.',
-    scope: ['Custom joinery', 'False ceilings', 'Stone & tile', 'MEP coordination'],
-    benefits: ['In-house millwork', 'Sample-first process', 'Snag-free handover', 'As-built drawings'],
-    approach:
-      'We prototype. Full-scale mock-ups of key details are approved before production.',
+    slug: 'civil-engineering',
+    title: 'Civil Engineering',
+    short: 'Building essential infrastructure including roads, bridges, and buildings with precision, quality, and innovation.',
+    image: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=80',
+    description: 'Our civil engineering division handles large-scale public and private infrastructure, ensuring seamless connectivity and community development.',
+    scope: ['Roads & Highways', 'Bridges & Flyovers', 'Water & Waste Management', 'Land Development'],
+    benefits: ['Civic Compliance', 'Monsoon Resilience', 'Community Focused', 'Sturdy Construction'],
+    approach: 'We prioritize environmental impact assessments and sustainable construction practices in all our civil projects.',
   },
   {
     slug: 'project-management',
     title: 'Project Management',
-    short: 'Owner-side representation that keeps cost, time and quality aligned.',
-    image:
-      'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=80',
-    description:
-      'For clients who already have contractors, we act as owner-side project managers — the single throat to choke across design, procurement and site.',
-    scope: ['Cost control', 'Schedule management', 'Contractor coordination', 'Quality audits'],
-    benefits: ['Independent reporting', 'Risk registers', 'Cash-flow modelling', 'Contract administration'],
-    approach:
-      'We report in plain language. One dashboard, one weekly meeting, zero surprises.',
+    short: 'Managing projects end-to-end with strategic planning, cost control, and timely execution to deliver client satisfaction.',
+    image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=80',
+    description: 'Our project managers act as your single point of contact, overseeing everything from procurement to final handover.',
+    scope: ['Cost Estimation', 'Schedule Control', 'Vendor Coordination', 'Quality Assurance'],
+    benefits: ['On-Time Delivery', 'Budget Adherence', 'Transparent Reporting', 'Risk Mitigation'],
+    approach: 'We use modern project management software to provide real-time updates, ensuring you are never in the dark about your project\'s progress.',
+  },
+  {
+    slug: 'general-constructing',
+    title: 'General Constructing',
+    short: 'Executing residential, commercial, and industrial construction with high standards of quality, durability, and design.',
+    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80',
+    description: 'We bring designs to life. Our construction teams are equipped to handle projects of any scale with unmatched precision.',
+    scope: ['Residential Construction', 'Commercial Complexes', 'Industrial Sheds', 'Turnkey Execution'],
+    benefits: ['Skilled Workforce', 'Premium Materials', 'Strict Quality Checks', 'Post-Handover Support'],
+    approach: 'Every site is managed by experienced site engineers who ensure that the quality of work matches the exact specifications of the drawings.',
+  },
+  {
+    slug: 'design-build',
+    title: 'Design Build',
+    short: 'Offering a seamless approach by combining design and construction services, ensuring faster delivery, cost efficiency, and better project coordination.',
+    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80',
+    description: 'Eliminate the friction between architects and contractors. Our Design-Build model provides a single point of responsibility for both design and construction.',
+    scope: ['Conceptual Design', 'Virtual Design & Construction', 'Value Engineering', 'Turnkey Delivery'],
+    benefits: ['Faster Project Delivery', 'Cost Savings', 'Fewer Conflicts', 'Unified Accountability'],
+    approach: 'Architects and builders sit at the same table from day one, allowing us to design for constructability and budget.',
+  },
+  {
+    slug: 'pre-construction',
+    title: 'Pre-Construction',
+    short: 'Comprehensive planning and feasibility studies before breaking ground to eliminate surprises.',
+    image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80',
+    description: 'We help you plan for success. Our pre-construction services include site analysis, budgeting, and scheduling to ensure smooth execution.',
+    scope: ['Feasibility Studies', 'Permitting & Approvals', 'Budget Estimating', 'Site Surveying'],
+    benefits: ['Accurate Budgets', 'Smooth Approvals', 'Risk Identification', 'Realistic Timelines'],
+    approach: 'We believe that 80% of project success is determined before the first shovel hits the ground.',
+  },
+  {
+    slug: 'renovation',
+    title: 'Renovation',
+    short: 'Transforming existing spaces with modern aesthetics and updated structural integrity.',
+    image: 'https://images.unsplash.com/photo-1503389152951-9f343605f61e?auto=format&fit=crop&w=1600&q=80',
+    description: 'Whether it\'s an office upgrade or a residential remodel, we modernize spaces while preserving their core character.',
+    scope: ['Interior Remodeling', 'Facade Upgrades', 'Structural Retrofitting', 'MEP Upgrades'],
+    benefits: ['Minimal Disruption', 'Modern Aesthetics', 'Increased Property Value', 'Efficient Execution'],
+    approach: 'We carefully assess the existing structure before proposing a renovation plan, ensuring that new additions integrate perfectly with the old.',
+  },
+  {
+    slug: 'building-repairing',
+    title: 'Building Repairing',
+    short: 'Restoring strength and safety to aging or damaged structures.',
+    image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1600&q=80',
+    description: 'Our specialized repair teams handle waterproofing, structural grouting, and masonry repairs to extend the life of your building.',
+    scope: ['Waterproofing', 'Crack Repair & Grouting', 'Plaster & Painting', 'Structural Strengthening'],
+    benefits: ['Extended Lifespan', 'Prevents Further Damage', 'Cost-Effective', 'High-Quality Materials'],
+    approach: 'We identify the root cause of the damage before applying solutions, ensuring that the repair lasts for years.',
+  },
+  {
+    slug: 'general-contracting',
+    title: 'General Contracting',
+    short: 'Providing skilled oversight and execution for projects of all sizes.',
+    image: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=80',
+    description: 'As general contractors, we manage all trades, suppliers, and schedules to deliver a completed project that meets the highest standards.',
+    scope: ['Trade Coordination', 'Material Procurement', 'Site Supervision', 'Quality Control'],
+    benefits: ['Single Point of Contact', 'Seamless Coordination', 'On-Time Delivery', 'Strict Safety Protocols'],
+    approach: 'We take ownership of the site, ensuring a safe, clean, and highly organized working environment for all trades involved.',
+  },
+  {
+    slug: 'maintenance',
+    title: '24-Hour Maintenance',
+    short: 'Reliable round-the-clock maintenance services for commercial and industrial facilities.',
+    image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=80',
+    description: 'Facilities need constant upkeep. Our emergency maintenance teams ensure that your operations are never interrupted.',
+    scope: ['Emergency Repairs', 'Preventative Maintenance', 'Electrical/HVAC Servicing', 'Plumbing Fixes'],
+    benefits: ['24/7 Availability', 'Quick Response Time', 'Preventative Care', 'Minimal Downtime'],
+    approach: 'We are always on standby. One phone call is all it takes for our rapid response team to be dispatched to your location.',
   },
 ];
 

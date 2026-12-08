@@ -13,7 +13,7 @@ const HERO_IMAGES = [
 
 const projectTypes = [
   'Residential Construction', 'Commercial Construction', 'Industrial Construction', 
-  'Infrastructure', 'Renovation', 'Interior', 'Other'
+  'Infrastructure', 'Other'
 ];
 
 const budgets = ['Under ₹50L', '₹50L – ₹1Cr', '₹1Cr – ₹5Cr', '₹5Cr – ₹20Cr', '₹20Cr+'];
@@ -147,7 +147,7 @@ export default function Contact() {
                   <MapPin size={18} />
                   <span className="font-display text-xs font-semibold uppercase tracking-[0.18em]">Office</span>
                 </div>
-                <p className="mt-3 max-w-xs text-sm leading-relaxed text-concrete">{site.address}</p>
+                <p className="mt-3 max-w-xs text-sm leading-relaxed text-concrete uppercase">{site.address}</p>
               </div>
               
               <div data-reveal>
@@ -242,13 +242,7 @@ export default function Contact() {
                     <label className="mb-2 block text-xs uppercase tracking-[0.18em] text-concrete">Project Location</label>
                     <input type="text" value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} className="w-full border border-buttermilk/20 bg-transparent px-4 py-3 text-sm text-buttermilk outline-none focus:border-lemon" />
                   </div>
-                  <div>
-                    <label className="mb-2 block text-xs uppercase tracking-[0.18em] text-concrete">Estimated Budget</label>
-                    <select value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} className="w-full border border-buttermilk/20 bg-ink px-4 py-3 text-sm text-buttermilk outline-none focus:border-lemon">
-                      <option value="">Select budget</option>
-                      {budgets.map((b) => <option key={b} value={b}>{b}</option>)}
-                    </select>
-                  </div>
+                 
                 </div>
                 <div>
                   <label className="mb-2 block text-xs uppercase tracking-[0.18em] text-concrete">Project Description</label>

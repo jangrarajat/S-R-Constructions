@@ -1,7 +1,9 @@
 import Hero from '../components/sections/Hero';
 import Intro from '../components/sections/Intro';
+import ExperienceSection from '../components/sections/ExperienceSection'; // <-- Naya Import
 import Stats from '../components/sections/Stats';
 import ServicesPreview from '../components/sections/ServicesPreview';
+import Sectors from '../components/sections/Sectors';
 import BeforeAfterSection from '../components/sections/BeforeAfterSection';
 import FeaturedProjects from '../components/sections/FeaturedProjects';
 import WhyUs from '../components/sections/WhyUs';
@@ -14,8 +16,13 @@ export default function Home() {
     <>
       <Hero />
       <Intro />
+      
+      {/* Naya 15 Years Experience Section */}
+      <ExperienceSection />
+      
       <Stats />
       <ServicesPreview />
+      <Sectors />
       <BeforeAfterSection />
       <FeaturedProjects />
       <WhyUs />

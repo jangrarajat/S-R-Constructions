@@ -38,7 +38,7 @@ export default function Header() {
             className="font-display text-xl font-bold tracking-tight text-buttermilk md:text-2xl"
             aria-label={`${site.name} home`}
           >
-            ANIVANI<span className="text-lemon">.</span>
+            ANIVANI
           </Link>
 
           <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">

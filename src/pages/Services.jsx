@@ -43,10 +43,13 @@ export default function Services() {
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-[1600px] px-6 md:px-10">
-          <p className="eyebrow mb-6">What We Do</p>
-          <h1 className="max-w-5xl font-display text-mega font-extrabold uppercase leading-[0.88] tracking-tightest text-warmwhite">
+          <p className="eyebrow mb-6 text-lemon">What We Do</p>
+          <h1 className="max-w-5xl font-display text-mega font-normal uppercase leading-[0.88] tracking-tightest text-buttermilk">
             Services.
           </h1>
+          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-concrete">
+            At {site.name}, we provide a full spectrum of construction solutions tailored to meet the unique needs of every client. With a commitment to precision, innovation, and integrity, we ensure that every project — big or small — is completed to the highest standards of quality and safety.
+          </p>
         </div>
       </section>
 
@@ -77,18 +80,18 @@ export default function Services() {
                 {/* Content */}
                 <div className={`flex flex-col justify-center md:col-span-5 ${i % 2 !== 0 ? 'md:order-1 md:text-right' : ''}`}>
                   <div className={`flex items-center gap-6 ${i % 2 !== 0 ? 'md:justify-end' : ''}`}>
-                    <span className="font-display text-6xl font-extrabold text-charcoal md:text-8xl transition-colors duration-500 group-hover:text-orange">
+                    <span className="font-display text-6xl font-normal text-charcoal md:text-8xl transition-colors duration-500 group-hover:text-lemon">
                       {String(i + 1).padStart(2, '0')}
                     </span>
-                    <div className={`h-px w-12 bg-warmwhite/20 ${i % 2 !== 0 ? 'hidden md:block' : ''}`} />
+                    <div className={`h-px w-12 bg-buttermilk/20 ${i % 2 !== 0 ? 'hidden md:block' : ''}`} />
                   </div>
-                  <h2 className="mt-4 font-display text-3xl font-bold tracking-tightest text-warmwhite transition-colors group-hover:text-orange md:text-5xl">
+                  <h2 className="mt-4 font-display text-3xl font-normal tracking-tightest text-buttermilk transition-colors group-hover:text-lemon md:text-5xl">
                     {s.title}
                   </h2>
                   <p className="mt-4 max-w-md text-base leading-relaxed text-concrete md:text-lg">
                     {s.short}
                   </p>
-                  <div className={`mt-8 flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-[0.18em] text-warmwhite transition group-hover:text-orange ${i % 2 !== 0 ? 'md:justify-end' : ''}`}>
+                  <div className={`mt-8 flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-[0.18em] text-buttermilk transition group-hover:text-lemon ${i % 2 !== 0 ? 'md:justify-end' : ''}`}>
                     Explore Service <ArrowUpRight size={16} />
                   </div>
                 </div>

@@ -53,8 +53,13 @@ export default function Footer() {
           <div className="md:col-span-3">
             <h3 className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-lemon">Contact</h3>
             <ul className="mt-6 space-y-3 text-sm text-concrete">
+              {/* Number 1 */}
               <li>
-                <a href={`tel:${site.phoneHref}`} className="transition hover:text-buttermilk">{site.phone}</a>
+                <a href={`tel:${site.phone}`} className="transition hover:text-buttermilk">{site.phone}</a>
+              </li>
+              {/* Number 2 */}
+              <li>
+                <a href={`tel:${site.phoneHref}`} className="transition hover:text-buttermilk">+91 {site.phoneHref.replace('+91', '')}</a>
               </li>
               <li>
                 <a href={`mailto:${site.email}`} className="transition hover:text-buttermilk">{site.email}</a>

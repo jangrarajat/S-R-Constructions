@@ -4,8 +4,7 @@ export const categories = [
   { id: 'commercial', label: 'Commercial' },
   { id: 'industrial', label: 'Industrial' },
   { id: 'infrastructure', label: 'Infrastructure' },
-  { id: 'renovation', label: 'Renovation' },
-  { id: 'interior', label: 'Interior Projects' },
+
 ];
 
 export const projects = [
@@ -191,94 +190,6 @@ export const projects = [
       'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=80',
       'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1600&q=80',
       'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1600&q=80',
-    ],
-  },
-  {
-    slug: 'northline-business-hub',
-    title: 'Northline Business Hub',
-    category: 'commercial',
-    categoryLabel: 'Commercial',
-    location: 'Pune, Maharashtra',
-    year: 2022,
-    size: 'Portrait',
-    hero: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2000&q=80',
-    cover: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80',
-    summary:
-      'A campus-style business hub with three interconnected blocks around a shaded court.',
-    overview:
-      'Northline replaces a single deep-plan office with three narrower blocks, maximising daylight and cross-ventilation while creating a central social court.',
-    specs: [
-      { label: 'Built-up Area', value: '42,000 sq.m' },
-      { label: 'Blocks', value: '3' },
-      { label: 'Duration', value: '26 months' },
-    ],
-    challenge:
-      'A tight urban plot required maximising built area without creating deep, dark floor plates.',
-    solution:
-      'Blocks were staggered to create light wells, with bridges connecting them at three levels.',
-    process: ['Masterplanning', 'Block engineering', 'Construction', 'Bridges', 'Landscape', 'Handover'],
-    gallery: [
-      'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1600&q=80',
-      'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&q=80',
-    ],
-  },
-  {
-    slug: 'terrace-gardens-residences',
-    title: 'Terrace Gardens Residences',
-    category: 'residential',
-    categoryLabel: 'Residential',
-    location: 'Powai, Mumbai',
-    year: 2021,
-    size: 'Landscape',
-    hero: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=2000&q=80',
-    cover: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1400&q=80',
-    summary:
-      'A 96-unit residential tower where every apartment has a planted terrace.',
-    overview:
-      'Terrace Gardens stacks its units around a central service core, giving each home a deep, planted balcony that doubles as a micro-climate buffer.',
-    specs: [
-      { label: 'Units', value: '96' },
-      { label: 'Floors', value: '18' },
-      { label: 'Built-up Area', value: '21,000 sq.m' },
-      { label: 'Duration', value: '32 months' },
-    ],
-    challenge:
-      'Planted terraces create significant additional structural loading on cantilevered slabs.',
-    solution:
-      'Slabs were post-tensioned and planting zones were designed with lightweight engineered soil.',
-    process: ['Design', 'Structure', 'Construction', 'Planting', 'Commissioning', 'Handover'],
-    gallery: [
-      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=80',
-      'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1600&q=80',
-    ],
-  },
-  {
-    slug: 'the-press-building',
-    title: 'The Press Building',
-    category: 'renovation',
-    categoryLabel: 'Renovation',
-    location: 'Fort, Mumbai',
-    year: 2020,
-    size: 'Landscape',
-    hero: 'https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=2000&q=80',
-    cover: 'https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1400&q=80',
-    summary:
-      'A 19th-century newspaper press restored and adapted as a boutique hotel.',
-    overview:
-      'The Press Building retains its stone facade and cast-iron presses as hotel features, inserting a new services core and 34 rooms within the original envelope.',
-    specs: [
-      { label: 'Rooms', value: '34' },
-      { label: 'Heritage Status', value: 'Grade II' },
-      { label: 'Duration', value: '20 months' },
-    ],
-    challenge:
-      'The original timber floors could not carry hotel loads and were protected from alteration.',
-    solution:
-      'A new steel frame was inserted within the envelope, independently supporting the new floors.',
-    process: ['Condition survey', 'Heritage approval', 'Steel insertion', 'Fit-out', 'Restoration', 'Handover'],
-    gallery: [
-      'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80',
-      'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1600&q=80',
     ],
   },
 ];
