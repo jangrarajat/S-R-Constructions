@@ -134,15 +134,15 @@ export const projects = [
     ],
   },
   {
-    slug: 'coastal-link-bridge',
-    title: 'Coastal Link Bridge',
+    slug: 'jRG-autimotive-industries',
+    title: 'JRG Autimotive Industries',
     category: 'infrastructure',
     categoryLabel: 'Infrastructure',
     location: 'Uran, Maharashtra',
     year: 2020,
     size: 'Landscape',
-    hero: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=2000&q=80',
-    cover: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1400&q=80',
+    hero: 'https://res.cloudinary.com/dobxire9c/image/upload/v1796490482/PhotoshopExtension_Image_2_ec1gtl.png',
+    cover: 'https://res.cloudinary.com/dobxire9c/image/upload/v1796490482/PhotoshopExtension_Image_2_ec1gtl.png',
     summary:
       'A 420-metre balanced-cantilever bridge connecting two coastal communities.',
     overview:
@@ -164,15 +164,15 @@ export const projects = [
     ],
   },
   {
-    slug: 'the-quarry-house',
-    title: 'The Quarry House',
+    slug: 'karma-lakeland-at-nh-48',
+    title: 'Karma Lakeland at NH-48',
     category: 'interior',
     categoryLabel: 'Interior',
     location: 'Juhu, Mumbai',
     year: 2024,
     size: 'Portrait',
-    hero: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=2000&q=80',
-    cover: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80',
+    hero: 'https://res.cloudinary.com/dobxire9c/image/upload/v1796490479/PhotoshopExtension_Image_1_rgkdyj.png',
+    cover: 'https://res.cloudinary.com/dobxire9c/image/upload/v1796490479/PhotoshopExtension_Image_1_rgkdyj.png',
     summary:
       'A sea-facing penthouse interior built around a single block of grey travertine.',
     overview:

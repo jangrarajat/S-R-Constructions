@@ -19,8 +19,7 @@ export const site = {
     facebook: 'https://facebook.com',
     instagram: 'https://instagram.com',
   },
-  mapEmbed:
-    "https://www.google.com/maps/place/28%C2%B026'51.5%22N+77%C2%B001'14.0%22E/@28.4472723,77.0130275,15.49z/data=!4m4!3m3!8m2!3d28.4476261!4d77.020546?hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+  mapEmbed:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3511.738614006198!2d76.2012567!3d27.7267168!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396d45ae7d6d7ec9%3A0xf832a9f1b2502fb7!2sNaresh%20jat!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin'
 };
 
 export const navLinks = [
