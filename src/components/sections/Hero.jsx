@@ -119,12 +119,12 @@ export default function Hero() {
           >
             <span className="block overflow-hidden py-2">
               <span className="block text-[13vw] md:text-[11vw] lg:text-[10vw]">
-                Architecture
+                BUILT ON TRUST.
               </span>
             </span>
             <span className="block overflow-hidden py-2">
               <span className="block text-[13vw] text-lemon md:text-[11vw] lg:text-[10vw]">
-                is forever.
+                DEFINED BY QUALITY.
               </span>
             </span>
           </h1>
