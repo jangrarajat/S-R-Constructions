@@ -1,14 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
 import { getProject, projects } from '../data/projects';
 import { site } from '../data/site';
-import Button from '../components/ui/Button';
 import Lightbox from '../components/ui/Lightbox';
 import { useRevealOnScroll } from '../hooks/useGSAPReveal';
 import CTASection from '../components/sections/CTASection';
 
-// Major Projects Data (Added here as well)
 const majorProjectsData = [
   { id: '01', name: 'Aishani Constructions Pvt. Ltd. C/O Havells India Ltd., Alwar, Rajasthan (VDF Flooring Work)', year: '2021-22' },
   { id: '02', name: 'Aishani Constructions Pvt. Ltd. C/O QRG Hospital, Faridabad, Haryana (Room Addition, Alteration, Waterproofing, Plaster, Painting Work)', year: '2022-23' },
@@ -35,17 +32,27 @@ export default function ProjectDetail() {
 
   if (!project) return <Navigate to="/projects" replace />;
 
-  const related = projects.filter((p) => p.slug !== project.slug && p.category === project.category).slice(0, 3);
+  const related = projects
+    .filter((p) => p.slug !== project.slug && p.category === project.category)
+    .slice(0, 3);
+
   const galleryAll = [project.hero, ...project.gallery];
 
   return (
     <div ref={scope}>
       {/* Hero */}
       <section className="relative flex min-h-[80vh] items-end bg-ink pt-40 md:min-h-[90vh]">
-        <img src={project.hero} alt={project.title} className="absolute inset-0 h-full w-full object-cover" />
+        <img
+          src={project.hero}
+          alt={project.title}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/20" />
         <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-16 md:px-10 md:pb-24">
-          <Link to="/projects" className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-lemon">
+          <Link
+            to="/projects"
+            className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-lemon"
+          >
             ← All Projects
           </Link>
           <p className="mt-6 text-xs uppercase tracking-[0.2em] text-buttermilk/70">
@@ -76,9 +83,14 @@ export default function ProjectDetail() {
               </h3>
               <dl className="mt-6 space-y-4">
                 {project.specs.map((s) => (
-                  <div key={s.label} className="flex items-baseline justify-between border-b border-buttermilk/10 pb-3">
+                  <div
+                    key={s.label}
+                    className="flex items-baseline justify-between border-b border-buttermilk/10 pb-3"
+                  >
                     <dt className="text-sm text-concrete">{s.label}</dt>
-                    <dd className="font-display text-sm font-semibold text-buttermilk">{s.value}</dd>
+                    <dd className="font-display text-sm font-semibold text-buttermilk">
+                      {s.value}
+                    </dd>
                   </div>
                 ))}
               </dl>
@@ -101,26 +113,28 @@ export default function ProjectDetail() {
         </div>
       </section>
 
-      {/* Gallery */}
+      {/* Gallery — natural ratio masonry, click to open fullscreen */}
       <section className="bg-ink pb-24 md:pb-40">
         <div className="mx-auto max-w-[1600px] px-6 md:px-10">
-          <div className="grid gap-4 md:grid-cols-2 md:gap-6">
+          <div className="columns-1 gap-4 sm:columns-2 md:gap-6">
             {galleryAll.map((src, i) => (
               <button
                 key={i}
                 onClick={() => setLbIndex(i)}
                 data-reveal
                 data-cursor="View"
-                className={`group relative block overflow-hidden ${i === 0 ? 'md:col-span-2' : ''}`}
+                className="group relative mb-4 block w-full break-inside-avoid overflow-hidden bg-charcoal md:mb-6"
               >
                 <img
                   src={src}
                   alt={`${project.title} — image ${i + 1}`}
+                  loading="lazy"
                   decoding="async"
-                  className={`w-full object-cover transition-transform duration-700 group-hover:scale-105 ${
-                    i === 0 ? 'aspect-[16/9]' : 'aspect-[4/3]'
-                  }`}
+                  className="block h-auto w-full object-contain transition-transform duration-700 group-hover:scale-105"
                 />
+                <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-black/60 px-3 py-1 font-display text-[10px] uppercase tracking-[0.18em] text-buttermilk opacity-0 transition group-hover:opacity-100">
+                  View
+                </span>
               </button>
             ))}
           </div>
@@ -130,7 +144,10 @@ export default function ProjectDetail() {
       {/* Construction Process */}
       <section className="bg-ink pb-24 md:pb-40">
         <div className="mx-auto max-w-[1600px] px-6 md:px-10">
-          <h2 className="font-display text-3xl font-normal tracking-tightest text-buttermilk md:text-5xl" data-reveal>
+          <h2
+            className="font-display text-3xl font-normal tracking-tightest text-buttermilk md:text-5xl"
+            data-reveal
+          >
             Construction process.
           </h2>
           <div className="mt-12 grid gap-px bg-buttermilk/10 sm:grid-cols-2 md:grid-cols-3">
@@ -146,10 +163,10 @@ export default function ProjectDetail() {
         </div>
       </section>
 
-      {/* NEW: Major Projects Section (Added Here) */}
+      {/* Major Projects */}
       <section className="border-t border-buttermilk/10 bg-starry py-24 md:py-32">
         <div className="mx-auto max-w-[1600px] px-6 md:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+          <div className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <p className="eyebrow mb-4 text-lemon">Execution Portfolio</p>
               <h2 className="font-display text-4xl font-normal text-buttermilk md:text-5xl">
@@ -157,33 +174,38 @@ export default function ProjectDetail() {
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-concrete">
-              A detailed overview of our execution capabilities, showcasing our commitment to quality across diverse sectors and clients.
+              A detailed overview of our execution capabilities, showcasing our commitment to
+              quality across diverse sectors and clients.
             </p>
           </div>
 
           <div className="w-full">
-            {/* Header Row (Hidden on Mobile) */}
             <div className="hidden border-b border-buttermilk/20 pb-4 md:grid md:grid-cols-12 md:gap-6">
-              <div className="md:col-span-2 font-display text-xs font-semibold uppercase tracking-widest text-lemon">S.No.</div>
-              <div className="md:col-span-8 font-display text-xs font-semibold uppercase tracking-widest text-lemon">Nature of Work / Client</div>
-              <div className="md:col-span-2 font-display text-xs font-semibold uppercase tracking-widest text-lemon text-right">Year</div>
+              <div className="font-display text-xs font-semibold uppercase tracking-widest text-lemon md:col-span-2">
+                S.No.
+              </div>
+              <div className="font-display text-xs font-semibold uppercase tracking-widest text-lemon md:col-span-8">
+                Nature of Work / Client
+              </div>
+              <div className="text-right font-display text-xs font-semibold uppercase tracking-widest text-lemon md:col-span-2">
+                Year
+              </div>
             </div>
 
-            {/* List Rows */}
             <div className="flex flex-col">
               {majorProjectsData.map((project) => (
-                <div 
+                <div
                   key={project.id}
                   data-reveal
-                  className="group grid grid-cols-1 gap-2 border-b border-buttermilk/10 py-6 transition-colors duration-300 hover:bg-ink/50 md:grid-cols-12 md:items-center md:gap-6 md:py-8 md:px-4 md:-mx-4"
+                  className="group grid grid-cols-1 gap-2 border-b border-buttermilk/10 py-6 transition-colors duration-300 hover:bg-ink/50 md:-mx-4 md:grid-cols-12 md:items-center md:gap-6 md:px-4 md:py-8"
                 >
-                  <div className="md:col-span-2 font-display text-lg text-buttermilk/50 transition-colors group-hover:text-lemon">
+                  <div className="font-display text-lg text-buttermilk/50 transition-colors group-hover:text-lemon md:col-span-2">
                     {project.id}
                   </div>
-                  <div className="md:col-span-8 text-base font-medium leading-relaxed text-buttermilk">
+                  <div className="text-base font-medium leading-relaxed text-buttermilk md:col-span-8">
                     {project.name}
                   </div>
-                  <div className="md:col-span-2 text-sm font-semibold tracking-wider text-concrete md:text-right">
+                  <div className="text-sm font-semibold tracking-wider text-concrete md:col-span-2 md:text-right">
                     {project.year}
                   </div>
                 </div>
@@ -195,20 +217,29 @@ export default function ProjectDetail() {
 
       {/* Related Projects */}
       {related.length > 0 && (
-        <section className="bg-ink pb-24 md:pb-40 pt-24 border-t border-buttermilk/10">
+        <section className="border-t border-buttermilk/10 bg-ink pb-24 pt-24 md:pb-40">
           <div className="mx-auto max-w-[1600px] px-6 md:px-10">
-            <h2 className="font-display text-3xl font-normal tracking-tightest text-buttermilk md:text-5xl" data-reveal>
+            <h2
+              className="font-display text-3xl font-normal tracking-tightest text-buttermilk md:text-5xl"
+              data-reveal
+            >
               Related projects.
             </h2>
             <div className="mt-12 grid gap-8 md:grid-cols-3">
               {related.map((p) => (
-                <Link key={p.slug} to={`/projects/${p.slug}`} data-reveal className="group block">
-                  <div className="overflow-hidden">
+                <Link
+                  key={p.slug}
+                  to={`/projects/${p.slug}`}
+                  data-reveal
+                  className="group block"
+                >
+                  <div className="overflow-hidden bg-charcoal">
                     <img
                       src={p.cover}
                       alt={p.title}
+                      loading="lazy"
                       decoding="async"
-                      className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="block h-auto w-full object-contain transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>
                   <h3 className="mt-4 font-display text-xl text-buttermilk transition-colors group-hover:text-lemon">

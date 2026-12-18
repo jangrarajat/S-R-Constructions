@@ -39,6 +39,7 @@ body {
   font-family: 'Inter', sans-serif;
   overflow-x: hidden;
   position: relative;
+  cursor: default;
 }
 
 body.no-scroll {
@@ -98,26 +99,23 @@ body.no-scroll {
   will-change: transform;
 }
 
-/* CUSTOM CURSOR */
-@media (hover: hover) and (pointer: fine) {
-  body.custom-cursor-active,
-  body.custom-cursor-active * {
-    cursor: none !important;
-  }
+/* Normal cursor everywhere — no custom cursor */
+a,
+button,
+[role="button"],
+select,
+input[type="submit"],
+input[type="button"] {
+  cursor: pointer;
+}
 
-  body.custom-cursor-active input[type="text"],
-  body.custom-cursor-active input[type="email"],
-  body.custom-cursor-active input[type="tel"],
-  body.custom-cursor-active input[type="number"],
-  body.custom-cursor-active input[type="search"],
-  body.custom-cursor-active textarea {
-    cursor: text !important;
-  }
-
-  body.custom-cursor-active select,
-  body.custom-cursor-active [role="button"] {
-    cursor: none !important;
-  }
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="search"],
+textarea {
+  cursor: text;
 }
 
 /* Nav link underline */

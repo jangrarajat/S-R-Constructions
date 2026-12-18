@@ -1,22 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
-import gsap from 'gsap';
-import { Flip } from 'gsap/Flip';
 import { projects, categories } from '../data/projects';
 import { site } from '../data/site';
-import { prefersReducedMotion } from '../utils/animations';
 import CTASection from '../components/sections/CTASection';
 import { useRevealOnScroll } from '../hooks/useGSAPReveal';
-
-gsap.registerPlugin(Flip);
 
 const HERO_IMAGES = [
   '/images/projects-hero.jpg',
   'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2400&q=80',
 ];
 
-// Major Projects Data
 const majorProjectsData = [
   { id: '01', name: 'Aishani Constructions Pvt. Ltd. C/O Havells India Ltd., Alwar, Rajasthan (VDF Flooring Work)', year: '2021-22' },
   { id: '02', name: 'Aishani Constructions Pvt. Ltd. C/O QRG Hospital, Faridabad, Haryana (Room Addition, Alteration, Waterproofing, Plaster, Painting Work)', year: '2022-23' },
@@ -35,7 +29,7 @@ export default function Projects() {
   const scope = useRevealOnScroll();
   const [active, setActive] = useState('all');
   const gridRef = useRef(null);
-  
+
   const [srcIndex, setSrcIndex] = useState(0);
   const [imgLoaded, setImgLoaded] = useState(false);
   const currentSrc = HERO_IMAGES[srcIndex];
@@ -47,28 +41,7 @@ export default function Projects() {
 
   const handleFilter = (id) => {
     if (id === active) return;
-    const grid = gridRef.current;
-    if (!grid) return;
-
-    if (prefersReducedMotion()) {
-      setActive(id);
-      return;
-    }
-
-    const allItems = Array.from(grid.querySelectorAll('[data-project]'));
-    const state = Flip.getState(allItems);
     setActive(id);
-
-    requestAnimationFrame(() => {
-      Flip.from(state, {
-        duration: 0.7,
-        ease: 'power3.inOut',
-        absolute: true,
-        stagger: 0.03,
-        onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5 }),
-        onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.9, duration: 0.4 }),
-      });
-    });
   };
 
   const filtered = active === 'all' ? projects : projects.filter((p) => p.category === active);
@@ -108,8 +81,8 @@ export default function Projects() {
               key={c.id}
               onClick={() => handleFilter(c.id)}
               className={`whitespace-nowrap font-display text-xs font-semibold uppercase tracking-[0.18em] transition-all duration-300 ${
-                active === c.id 
-                  ? 'text-lemon border-b border-lemon pb-1' 
+                active === c.id
+                  ? 'text-lemon border-b border-lemon pb-1'
                   : 'text-buttermilk/50 hover:text-buttermilk pb-1 border-b border-transparent'
               }`}
             >
@@ -119,56 +92,55 @@ export default function Projects() {
         </div>
       </section>
 
-      {/* Featured Gallery */}
+      {/* Featured Gallery — natural image ratio (no stretch, no crop) */}
       <section className="bg-ink py-16 md:py-24">
-        <div ref={gridRef} className="mx-auto grid max-w-[1600px] grid-cols-1 gap-6 px-6 sm:grid-cols-2 md:gap-10 md:px-10">
-          {filtered.map((p, i) => {
-            const isWide = i % 4 === 3; 
-            return (
-              <Link
-                key={p.slug}
-                to={`/projects/${p.slug}`}
-                data-project
-                data-cursor="View Project"
-                className={`group block ${isWide ? 'sm:col-span-2' : ''}`}
-              >
-                <div className="relative overflow-hidden">
-                  <img
-                    src={p.cover}
-                    alt={p.title}
-                    decoding="async"
-                    className={`w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105 ${
-                      isWide ? 'aspect-[21/9]' : 'aspect-[4/5]'
-                    }`}
-                  />
-                  <div className="absolute inset-0 flex flex-col justify-end bg-ink/40 p-6 opacity-0 backdrop-blur-sm transition-opacity duration-500 group-hover:opacity-100">
-                    <p className="translate-y-4 font-display text-xs uppercase tracking-[0.2em] text-lemon transition-transform duration-500 group-hover:translate-y-0">
-                      {p.categoryLabel} — {p.year}
-                    </p>
-                    <h2 className="mt-2 translate-y-4 font-display text-3xl font-bold text-buttermilk transition-transform duration-500 delay-75 group-hover:translate-y-0 md:text-4xl">
-                      {p.title}
-                    </h2>
-                    <p className="mt-1 translate-y-4 text-sm text-buttermilk/80 transition-transform duration-500 delay-100 group-hover:translate-y-0">
-                      {p.location}
-                    </p>
-                  </div>
+        <div
+          ref={gridRef}
+          className="mx-auto max-w-[1600px] px-6 md:px-10 columns-1 gap-6 sm:columns-2 md:gap-10"
+        >
+          {filtered.map((p) => (
+            <Link
+              key={p.slug}
+              to={`/projects/${p.slug}`}
+              data-project
+              data-cursor="View Project"
+              className="group mb-6 block break-inside-avoid md:mb-10"
+            >
+              <div className="relative overflow-hidden bg-charcoal">
+                <img
+                  src={p.cover}
+                  alt={p.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="block h-auto w-full object-contain transition-transform duration-[1.2s] ease-out group-hover:scale-105"
+                />
+                <div className="absolute inset-0 flex flex-col justify-end bg-ink/40 p-6 opacity-0 backdrop-blur-sm transition-opacity duration-500 group-hover:opacity-100">
+                  <p className="translate-y-4 font-display text-xs uppercase tracking-[0.2em] text-lemon transition-transform duration-500 group-hover:translate-y-0">
+                    {p.categoryLabel} — {p.year}
+                  </p>
+                  <h2 className="mt-2 translate-y-4 font-display text-3xl font-bold text-buttermilk transition-transform duration-500 delay-75 group-hover:translate-y-0 md:text-4xl">
+                    {p.title}
+                  </h2>
+                  <p className="mt-1 translate-y-4 text-sm text-buttermilk/80 transition-transform duration-500 delay-100 group-hover:translate-y-0">
+                    {p.location}
+                  </p>
                 </div>
-                <div className="mt-4 flex items-start justify-between gap-4 group-hover:opacity-0 transition-opacity duration-300">
-                  <div>
-                    <h2 className="font-display text-xl font-bold text-buttermilk md:text-2xl">
-                      {p.title}
-                    </h2>
-                    <p className="mt-1 text-sm text-concrete">{p.location}</p>
-                  </div>
-                  <ArrowUpRight size={20} className="mt-1 shrink-0 text-buttermilk" />
+              </div>
+              <div className="mt-4 flex items-start justify-between gap-4 transition-opacity duration-300 group-hover:opacity-0">
+                <div>
+                  <h2 className="font-display text-xl font-bold text-buttermilk md:text-2xl">
+                    {p.title}
+                  </h2>
+                  <p className="mt-1 text-sm text-concrete">{p.location}</p>
                 </div>
-              </Link>
-            );
-          })}
+                <ArrowUpRight size={20} className="mt-1 shrink-0 text-buttermilk" />
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 
-      {/* NEW: Major Execution Portfolio Section */}
+      {/* Major Execution Portfolio Section */}
       <section className="border-t border-buttermilk/10 bg-starry py-24 md:py-32">
         <div className="mx-auto max-w-[1600px] px-6 md:px-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
@@ -184,17 +156,15 @@ export default function Projects() {
           </div>
 
           <div className="w-full">
-            {/* Header Row (Hidden on Mobile) */}
             <div className="hidden border-b border-buttermilk/20 pb-4 md:grid md:grid-cols-12 md:gap-6">
               <div className="md:col-span-2 font-display text-xs font-semibold uppercase tracking-widest text-lemon">S.No.</div>
               <div className="md:col-span-8 font-display text-xs font-semibold uppercase tracking-widest text-lemon">Nature of Work / Client</div>
               <div className="md:col-span-2 font-display text-xs font-semibold uppercase tracking-widest text-lemon text-right">Year</div>
             </div>
 
-            {/* List Rows */}
             <div className="flex flex-col">
               {majorProjectsData.map((project) => (
-                <div 
+                <div
                   key={project.id}
                   data-reveal
                   className="group grid grid-cols-1 gap-2 border-b border-buttermilk/10 py-6 transition-colors duration-300 hover:bg-ink/50 md:grid-cols-12 md:items-center md:gap-6 md:py-8 md:px-4 md:-mx-4"
