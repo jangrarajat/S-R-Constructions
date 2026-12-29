@@ -1,9 +1,9 @@
 export const categories = [
   { id: 'all', label: 'All Projects' },
-  { id: 'residential', label: 'Residential' },
-  { id: 'commercial', label: 'Commercial' },
   { id: 'industrial', label: 'Industrial' },
-  { id: 'infrastructure', label: 'Infrastructure' },
+  { id: 'commercial', label: 'Commercial' },
+  { id: 'residential', label: 'Residential' },
+  // { id: 'infrastructure', label: 'Infrastructure' },
 
 ];
 
@@ -11,8 +11,8 @@ export const projects = [
          {
     slug: 'Shree-Cement-Ltd-Nawalgarh',
     title: 'Shree Cement Ltd., Nawalgarh',
-    category: 'commercial',
-    categoryLabel: 'Commercial',
+    category: 'industrial',
+    categoryLabel: 'industrial',
     location: '',
     year: 2023,
     size: 'Landscape',
@@ -87,8 +87,8 @@ export const projects = [
        {
     slug: 'Kingfa-Science-&-Technology-India-Ltd-Bhiwadi',
     title: 'Kingfa Science & Technology India Ltd.,  Bhiwadi',
-    category: 'commercial',
-    categoryLabel: 'Commercial',
+    category: 'industrial',
+    categoryLabel: 'industrial',
     location: '',
     year: 2023,
     size: 'Landscape',
@@ -168,8 +168,8 @@ export const projects = [
     {
     slug: 'JRG-aUTOMOTIVE-INDUSTRIES-INDIA-PVT-LTD-Bawal',
     title: 'JRG AUTOMOTIVE INDUSTRIES INDIA PVT LTD, Bawal',
-    category: 'commercial',
-    categoryLabel: 'Commercial',
+    category: 'industrial',
+    categoryLabel: 'industrial',
     location: 'Bandra Kurla Complex, Mumbai',
     year: 2023,
     size: 'Landscape',
@@ -205,8 +205,8 @@ export const projects = [
     {
     slug: 'hIL-ltd-jajjar',
     title: 'HIL Ltd.,  Jajjar',
-    category: 'commercial',
-    categoryLabel: 'Commercial',
+    category: 'industrial',
+    categoryLabel: 'industrial',
     location: 'Bandra Kurla Complex, Mumbai',
     year: 2023,
     size: 'Landscape',
@@ -237,8 +237,8 @@ export const projects = [
    {
     slug: 'havells-india-ltd-ghiloth',
     title: 'Havells India Ltd., Ghiloth',
-    category: 'commercial',
-    categoryLabel: 'Commercial',
+    category: 'industrial',
+    categoryLabel: 'industrial',
     location: 'Bandra Kurla Complex, Mumbai',
     year: 2023,
     size: 'Landscape',
@@ -269,8 +269,8 @@ export const projects = [
  {
     slug: 'ddA-golf-course-dwarka',
     title: 'DDA Golf Course, Dwarka',
-    category: 'commercial',
-    categoryLabel: 'Commercial',
+    category: 'industrial',
+    categoryLabel: 'industrial',
     location: 'Bandra Kurla Complex, Mumbai',
     year: 2023,
     size: 'Landscape',
@@ -306,8 +306,8 @@ export const projects = [
   {
     slug: 'birlaNu-ltd-hajjar',
     title: 'BirlaNu Ltd., Jhajjar',
-    category: 'commercial',
-    categoryLabel: 'Commercial',
+    category: 'industrial',
+    categoryLabel: 'industrial',
     location: 'Bandra Kurla Complex, Mumbai',
     year: 2023,
     size: 'Landscape',
@@ -343,8 +343,8 @@ export const projects = [
   {
     slug: 'havells-india-ltd.',
     title: 'Havells India Ltd.',
-    category: 'commercial',
-    categoryLabel: 'Commercial',
+    category: 'industrial',
+    categoryLabel: 'industrial',
     location: 'Bandra Kurla Complex, Mumbai',
     year: 2023,
     size: 'Landscape',
@@ -375,8 +375,8 @@ export const projects = [
   {
     slug: 'shapoorji-pallonji-company',
     title: 'Shapoorji pallonji company',
-    category: 'residential',
-    categoryLabel: 'Residential',
+    category: 'commercial',
+    categoryLabel: 'commercial',
     location: 'Alibaug, Maharashtra',
     year: 2022,
     size: 'Portrait',
@@ -436,8 +436,8 @@ export const projects = [
   {
     slug: 'jRG-autimotive-industries',
     title: 'JRG Autimotive Industries',
-    category: 'infrastructure',
-    categoryLabel: 'Infrastructure',
+    category: 'residential',
+    categoryLabel: 'residential',
     location: 'Uran, Maharashtra',
     year: 2020,
     size: 'Landscape',
