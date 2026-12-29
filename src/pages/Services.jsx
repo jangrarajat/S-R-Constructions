@@ -12,12 +12,24 @@ const HERO_IMAGES = [
   'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=2400&q=80',
 ];
 
+const FEATURED_SLUGS = [
+  'civil-engineering',
+  'structural-engineering',
+  'mechanical-engineering',
+  'electrical-engineering',
+];
+
 export default function Services() {
   const scope = useRevealOnScroll();
   const [srcIndex, setSrcIndex] = useState(0);
   const [imgLoaded, setImgLoaded] = useState(false);
   const currentSrc = HERO_IMAGES[srcIndex];
   const allFailed = srcIndex >= HERO_IMAGES.length;
+
+  const orderedServices = [
+    ...FEATURED_SLUGS.map((slug) => services.find((s) => s.slug === slug)).filter(Boolean),
+    ...services.filter((s) => !FEATURED_SLUGS.includes(s.slug)),
+  ];
 
   useEffect(() => {
     document.title = `Services — ${site.name}`;
@@ -57,7 +69,7 @@ export default function Services() {
       <section className="bg-ink py-24 md:py-40">
         <div className="mx-auto max-w-[1600px] px-6 md:px-10">
           <div className="space-y-24 md:space-y-32">
-            {services.map((s, i) => (
+            {orderedServices.map((s, i) => (
               <Link
                 key={s.slug}
                 to={`/services/${s.slug}`}
