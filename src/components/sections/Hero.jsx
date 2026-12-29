@@ -123,7 +123,7 @@ export default function Hero() {
               </span>
             </span>
             <span className="block overflow-hidden py-2">
-              <span className="block text-[13vw] text-lemon md:text-[11vw] lg:text-[10vw]">
+              <span className="block text-[13vw] mb-5 text-lemon md:text-[11vw] lg:text-[10vw]">
                 DEFINED BY QUALITY.
               </span>
             </span>
@@ -138,15 +138,15 @@ export default function Hero() {
           
           {/* Left: Est Date */}
           <div data-hero-fade className="text-sm font-medium tracking-widest text-buttermilk/60 uppercase">
-            EST // {new Date().getFullYear() - 20}
+            
           </div>
 
           {/* Right: Paragraph & Button */}
-          <div data-hero-fade className="flex flex-col items-start gap-6 md:items-end md:text-right">
+          <div data-hero-fade className="flex flex-row items-start gap-6 md:items-end md:text-right">
             <p className="max-w-xs text-sm leading-relaxed text-buttermilk/80 md:text-base">
               We create places that deserve to be called home. Engineering exceptional spaces through innovation.
             </p>
-            <Button to="/projects" variant="solid" className="bg-lemon text-ink hover:bg-buttermilk">
+            <Button to="/projects" variant="solid" className="bg-lemon z-50 text-ink hover:bg-buttermilk">
               Explore Projects
             </Button>
           </div>

@@ -17,10 +17,10 @@ export const site = {
   hours: 'Mon – Sat: 9:00 AM – 7:00 PM',
   socials: {
     linkedin: 'https://www.linkedin.com/company/anivani-infra',
-    facebook: 'https://facebook.com',
+    facebook: 'https://www.facebook.com/share/1dKPEeoWkA/?mibextid=wwXIfr',
     instagram: 'https://instagram.com',
   },
-  mapEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3511.738614006198!2d76.2012567!3d27.7267168!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396d45ae7d6d7ec9%3A0xf832a9f1b2502fb7!2sNaresh%20jat!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin'
+mapEmbed: 'https://maps.google.com/maps?output=embed&q=28.4476261,77.020546&z=16'
 };
 
 export const navLinks = [
