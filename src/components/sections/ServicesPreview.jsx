@@ -5,9 +5,16 @@ import { useRevealOnScroll } from '../../hooks/useGSAPReveal';
 import RevealImage from '../ui/RevealImage';
 import SectionHeading from '../ui/SectionHeading';
 
+const FEATURED_SLUGS = [
+  'civil-engineering',
+  'structural-engineering',
+  'mechanical-engineering',
+  'electrical-engineering',
+];
+
 export default function ServicesPreview() {
   const scope = useRevealOnScroll();
-  const preview = services.slice(0, 4);
+  const preview = FEATURED_SLUGS.map((slug) => services.find((s) => s.slug === slug)).filter(Boolean);
 
   return (
     <section ref={scope} className="bg-ink py-24 md:py-40">

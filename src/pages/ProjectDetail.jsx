@@ -55,9 +55,7 @@ export default function ProjectDetail() {
           >
             ← All Projects
           </Link>
-          <p className="mt-6 text-xs uppercase tracking-[0.2em] text-buttermilk/70">
-            {project.categoryLabel} — {project.location} — {project.year}
-          </p>
+        
           <h1 className="mt-4 max-w-5xl font-display text-giant font-normal leading-[0.9] tracking-tightest text-buttermilk">
             {project.title}
           </h1>
@@ -245,7 +243,7 @@ export default function ProjectDetail() {
                   <h3 className="mt-4 font-display text-xl text-buttermilk transition-colors group-hover:text-lemon">
                     {p.title}
                   </h3>
-                  <p className="mt-1 text-sm text-concrete">{p.location}</p>
+                
                 </Link>
               ))}
             </div>

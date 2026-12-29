@@ -61,7 +61,7 @@ export default function FeaturedProjects() {
                     <h3 className="mt-2 font-display text-2xl font-bold tracking-tightest text-buttermilk transition-colors group-hover:text-lemon md:text-3xl">
                       {p.title}
                     </h3>
-                    <p className="mt-1 text-sm text-concrete">{p.location}</p>
+              
                   </div>
                   <ArrowUpRight
                     size={22}

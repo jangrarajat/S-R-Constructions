@@ -12,7 +12,7 @@ const toTitleCase = (str) => {
 };
 
 // Aapka paragraph yahan hai
-const paragraphText = "We deliver residential, commercial and industrial projects across India. Our in-house team of architects, engineers and craftsmen work as one — because great buildings are never the product of a single discipline.";
+const paragraphText = "We deliver industrial , commercial and residential  projects across India. Our in-house team of architects, engineers and craftsmen work as one — because great buildings are never the product of a single discipline.";
 
 export default function Intro() {
   const scope = useRevealOnScroll();

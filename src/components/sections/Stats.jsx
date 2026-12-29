@@ -2,10 +2,10 @@ import Counter from '../ui/Counter';
 import { useRevealOnScroll } from '../../hooks/useGSAPReveal';
 
 const stats = [
-  { value: 180, suffix: '+', label: 'Projects Completed' },
+  { value: 50, suffix: '+', label: 'Projects Completed' },
   { value: 15, suffix: '+', label: 'Years of Experience' }, // Updated from 20 to 15
   { value: 95, suffix: '%', label: 'Happy Clients' },
-  { value: 240, suffix: '+', label: 'Team Members' },
+  { value: 20, suffix: '+', label: 'Team Members' },
 ];
 
 export default function Stats() {

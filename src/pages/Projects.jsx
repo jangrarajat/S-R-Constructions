@@ -121,9 +121,7 @@ export default function Projects() {
                   <h2 className="mt-2 translate-y-4 font-display text-3xl font-bold text-buttermilk transition-transform duration-500 delay-75 group-hover:translate-y-0 md:text-4xl">
                     {p.title}
                   </h2>
-                  <p className="mt-1 translate-y-4 text-sm text-buttermilk/80 transition-transform duration-500 delay-100 group-hover:translate-y-0">
-                    {p.location}
-                  </p>
+                 
                 </div>
               </div>
               <div className="mt-4 flex items-start justify-between gap-4 transition-opacity duration-300 group-hover:opacity-0">
@@ -131,7 +129,7 @@ export default function Projects() {
                   <h2 className="font-display text-xl font-bold text-buttermilk md:text-2xl">
                     {p.title}
                   </h2>
-                  <p className="mt-1 text-sm text-concrete">{p.location}</p>
+              
                 </div>
                 <ArrowUpRight size={20} className="mt-1 shrink-0 text-buttermilk" />
               </div>

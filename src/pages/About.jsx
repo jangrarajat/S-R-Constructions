@@ -26,9 +26,9 @@ const values = [
 ];
 
 const leadership = [
-  { name: 'Mahipal', role: 'Project Coordinator (10+ Years)', desc: 'Efficient project coordinator playing a key role in planning, executing and ensuring timely delivery of projects. Strong organizational skills and attention to detail.' },
-  { name: 'Meghraj', role: 'Senior Engineer (10+ Years)', desc: 'Experienced Senior Engineer with in-depth technical knowledge. Expertise in solving complex engineering challenges, ensuring quality standards and efficient construction processes.' },
-  { name: 'Chandrakumar Thite', role: 'Mentor & Associate (45+ Years)', desc: 'A professional with a vast experience of over 45 years. He is the guiding and motivating force, providing necessary guidance to the team.' },
+  { name: 'Mahipal', role: 'Project Coordinator (15+ Years)', desc: 'Efficient project coordinator playing a key role in planning, executing and ensuring timely delivery of projects. Strong organizational skills and attention to detail.' },
+  { name: 'Meghraj', role: 'Senior Engineer (15+ Years)', desc: 'Experienced Senior Engineer with in-depth technical knowledge. Expertise in solving complex engineering challenges, ensuring quality standards and efficient construction processes.' },
+ 
 ];
 
 const pillars = [
@@ -115,7 +115,7 @@ export default function About() {
                 The foundation of our company <strong>{site.name}</strong> rests on our team of experienced and dedicated professionals. Mahipal and Meghraj, together have an experience of over 15 years in the construction industry. With this experience, we bring a unique blend of expertise, dedication and quality to our company.
               </p>
               <p>
-                We are privileged to have got support of Mr. CHANDRAKUMAR THITE, a professional with a vast experience of over 45 years, to be our mentor and associate. He is the guiding and motivating force, who provides us with necessary guidance.
+                We are privileged to have got support of Mr. Mahipal , a professional with a vast experience of over 45 years, to be our mentor and associate. He is the guiding and motivating force, who provides us with necessary guidance.
               </p>
               <p>
                 We believe that our complementary skills and experience enable our company to effectively manage and deliver a wide range of construction projects. We are strongly committed to quality, timeliness and customer satisfaction.
@@ -228,7 +228,7 @@ export default function About() {
                 We combine experience, innovation, and accountability to deliver projects that stand the test of time. Our team ensures every detail is managed with precision — from initial planning to project completion.
               </p>
               <p>
-                Whether it's residential, commercial, or industrial, we bring clarity and trust to every phase of construction.
+                Whether it's industrial,  commercial,residential or  we bring clarity and trust to every phase of construction.
               </p>
               <p className="text-buttermilk italic">
                 Our success begins with strong relationships. By listening to our clients and collaborating closely, we create spaces that reflect both vision and value. Every project is more than construction — it's a partnership built on trust, quality, and commitment.
@@ -246,10 +246,10 @@ export default function About() {
         <div className="mx-auto max-w-[1600px] px-6 md:px-10">
           <div className="grid grid-cols-2 gap-y-12 md:grid-cols-4">
             {[
-              { v: 180, s: '+', l: 'Projects Completed' },
-              { v: 20, s: '+', l: 'Years of Experience' },
+              { v: 50, s: '+', l: 'Projects Completed' },
+              { v: 15, s: '+', l: 'Years of Experience' },
               { v: 95, s: '%', l: 'Happy Clients' },
-              { v: 240, s: '+', l: 'Team Members' },
+              { v: 20, s: '+', l: 'Team Members' },
             ].map((s) => (
               <div key={s.l} data-reveal className="text-center md:text-left">
                 <p className="font-display text-5xl font-normal text-buttermilk md:text-7xl">
