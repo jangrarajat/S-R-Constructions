@@ -20,8 +20,10 @@ export const site = {
     facebook: 'https://www.facebook.com/share/1dKPEeoWkA/?mibextid=wwXIfr',
     instagram: 'https://instagram.com',
   },
-mapEmbed: 'https://maps.google.com/maps?output=embed&q=28.4476261,77.020546&z=16'
+mapEmbed: 'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3508.059388620022!2d77.01797107549399!3d28.447626075765687!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjjCsDI2JzUxLjUiTiA3N8KwMDEnMTQuMCJF!5e0!3m2!1sen!2sin!4v1798559252519!5m2!1sen!2sin'
 };
+
+
 
 export const navLinks = [
   { label: 'Home', to: '/' },
