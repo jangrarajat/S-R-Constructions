@@ -17,7 +17,7 @@ export default function Footer() {
           <div className="md:col-span-4">
             <Link to="/" className="inline-flex items-center">
               <img
-                src="https://res.cloudinary.com/dobxire9c/image/upload/v1798624000/Anivani_LoO_2_r4wdh1.png"
+                src="https://res.cloudinary.com/dobxire9c/image/upload/v1798625350/Anivani_LoO_3_iz2zax.png"
                 alt="ANIVANI"
                 className="h-8 w-auto md:h-10"
               />
