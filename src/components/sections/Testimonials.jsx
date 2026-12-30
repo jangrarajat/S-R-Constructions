@@ -1,62 +1,171 @@
+
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Autoplay } from 'swiper/modules';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
+
 import 'swiper/css';
+
 import { useRevealOnScroll } from '../../hooks/useGSAPReveal';
 import SectionHeading from '../ui/SectionHeading';
 
 const testimonials = [
-  { name: 'Rohit Mehta', role: 'MD, Vertica Holdings', quote: 'Atlas treated our tower like their own project. When a metro coordination issue threatened the programme, their team had a revised method statement on my desk within 48 hours. That is the difference.' },
-  { name: 'Ananya Iyer', role: 'Homeowner, Villa Monolith', quote: 'We wanted a house that felt like it belonged to the land. What we got was a home that feels like it grew from it. The concrete work alone is worth the visit.' },
-  { name: 'Vikram Shetty', role: 'Director, Meridian Logistics', quote: 'The park was operational on schedule, and every dock tested correctly on day one. In warehousing, that matters more than design awards.' },
-  { name: 'Priya Kapoor', role: 'Founder, The Foundry Loft', quote: 'They respected the building. That is rare. The heritage features are intact and the new work disappears into the original fabric.' },
+  {
+    number: '01',
+    name: 'Mr. Dinesh Tailor',
+    company: 'Shree Cement',
+    review:
+      'The overall approach towards project execution was impressive. The team demonstrated strong technical understanding, maintained professional coordination and paid close attention to construction quality throughout the work.',
+  },
+  {
+    number: '02',
+    name: 'Mr. Navdeep',
+    company: 'Havells India Ltd.',
+    review:
+      'What stood out was the professionalism and attention to detail. From initial planning to execution, the team maintained clear communication and delivered a well-organised construction experience.',
+  },
+  {
+    number: '03',
+    name: 'Mr. Vikash / Mr. Sharadh',
+    company: 'Rainbow Medicare Ltd.',
+    review:
+      'A professional team with a good understanding of infrastructure requirements. Their focus on quality, proper coordination and systematic execution made the overall project process smooth.',
+  },
+  {
+    number: '04',
+    name: 'Mr. Subhash',
+    company: 'DDN Golf',
+    review:
+      'The quality of workmanship and finishing deserves appreciation. The team maintained a practical approach towards execution and showed commitment to delivering work with attention to every detail.',
+  },
+  {
+    number: '05',
+    name: 'Mr. Rahul Dev',
+    company: 'Kingfa Science',
+    review:
+      'A dependable approach to construction and project management. Their planning, technical knowledge and ability to coordinate different project requirements made a positive impression.',
+  },
+  {
+    number: '06',
+    name: 'Mr. Hanuman',
+    company: 'Birla Nu',
+    review:
+      'The team demonstrated dedication towards quality and professional standards. Their structured working process and attention to construction details reflected a serious commitment to the project.',
+  },
+  {
+    number: '07',
+    name: 'Mr. Mustkin',
+    company: 'Karma Lake Land',
+    review:
+      'The overall construction approach reflected a good balance of planning, execution and finishing. The team showed professionalism throughout and maintained focus on delivering quality work.',
+  },
 ];
 
 export default function Testimonials() {
   const scope = useRevealOnScroll();
 
   return (
-    <section ref={scope} className="overflow-hidden bg-ink py-24 md:py-40">
+    <section
+      ref={scope}
+      className="overflow-hidden bg-ink py-24 md:py-40"
+    >
       <div className="mx-auto max-w-[1600px] px-6 md:px-10">
+
+        {/* Heading */}
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <SectionHeading eyebrow="Client Voices" title={<>Trusted by<br />those who build.</>} />
+          <SectionHeading
+            eyebrow="Client Testimonials"
+            title={
+              <>
+                Built on trust.<br />
+                Backed by relationships.
+              </>
+            }
+          />
+
+          {/* Navigation */}
           <div className="flex items-center gap-3" data-reveal>
-            <button className="test-prev flex h-12 w-12 items-center justify-center border border-buttermilk/20 text-buttermilk transition hover:border-lemon hover:text-lemon">
+            <button
+              type="button"
+              aria-label="Previous testimonial"
+              className="test-prev flex h-12 w-12 items-center justify-center border border-buttermilk/20 text-buttermilk transition hover:border-lemon hover:text-lemon"
+            >
               <ChevronLeft size={20} />
             </button>
-            <button className="test-next flex h-12 w-12 items-center justify-center border border-buttermilk/20 text-buttermilk transition hover:border-lemon hover:text-lemon">
+
+            <button
+              type="button"
+              aria-label="Next testimonial"
+              className="test-next flex h-12 w-12 items-center justify-center border border-buttermilk/20 text-buttermilk transition hover:border-lemon hover:text-lemon"
+            >
               <ChevronRight size={20} />
             </button>
           </div>
         </div>
 
+        {/* Testimonials Slider */}
         <div className="mt-16 md:mt-24" data-reveal>
           <Swiper
             modules={[Navigation, Autoplay]}
-            spaceBetween={40}
+            spaceBetween={30}
             slidesPerView={1}
-            navigation={{ prevEl: '.test-prev', nextEl: '.test-next' }}
-            autoplay={{ delay: 6000, disableOnInteraction: false }}
+            navigation={{
+              prevEl: '.test-prev',
+              nextEl: '.test-next',
+            }}
+            autoplay={{
+              delay: 5000,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true,
+            }}
             loop
-            breakpoints={{ 768: { slidesPerView: 2 } }}
+            breakpoints={{
+              768: {
+                slidesPerView: 2,
+                spaceBetween: 40,
+              },
+            }}
           >
-            {testimonials.map((t) => (
-              <SwiperSlide key={t.name}>
-                <div className="flex h-full flex-col justify-between border-l border-buttermilk/20 pl-6 md:pl-10">
-                  <p className="font-display text-2xl leading-snug text-buttermilk md:text-4xl">
-                    “{t.quote}”
-                  </p>
-                  <div className="mt-12">
-                    <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-lemon">
-                      {t.name}
+            {testimonials.map((item) => (
+              <SwiperSlide key={item.number}>
+                <div className="flex h-full min-h-[390px] flex-col justify-between border-l border-buttermilk/20 pl-6 md:min-h-[420px] md:pl-10">
+
+                  {/* Quote Icon */}
+                  <div>
+                    <div className="mb-8 flex items-center justify-between">
+                      <Quote
+                        size={38}
+                        strokeWidth={1}
+                        className="text-lemon"
+                      />
+
+                      <span className="font-display text-xs tracking-[0.2em] text-concrete">
+                        {item.number} / 07
+                      </span>
+                    </div>
+
+                    {/* Review */}
+                    <p className="font-display text-xl leading-relaxed text-buttermilk md:text-3xl">
+                      “{item.review}”
                     </p>
-                    <p className="mt-2 text-xs text-concrete uppercase tracking-widest">{t.role}</p>
                   </div>
+
+                  {/* Client Information */}
+                  <div className="mt-12 border-t border-buttermilk/15 pt-6">
+                    <p className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-lemon">
+                      {item.name}
+                    </p>
+
+                    <p className="mt-2 text-xs uppercase tracking-[0.18em] text-concrete">
+                      {item.company}
+                    </p>
+                  </div>
+
                 </div>
               </SwiperSlide>
             ))}
           </Swiper>
         </div>
+
       </div>
     </section>
   );
