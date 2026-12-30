@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
-import { Instagram, Linkedin, Facebook, ArrowUpRight, Twitter } from 'lucide-react';
+import { Instagram, Linkedin, Facebook, ArrowUpRight, Twitter, TwitterIcon, LucideTwitter } from 'lucide-react';
 import { navLinks, site } from '../../data/site';
 import { services } from '../../data/services';
-
+import { FaXTwitter } from 'react-icons/fa6';
 // Title Case Function
 const toTitleCase = (str) => {
   if (!str) return '';
@@ -26,11 +26,11 @@ export default function Footer() {
               {site.description}
             </p>
             <div className="mt-8 flex items-center gap-4">
-                 <a href={site.socials.twitter} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-concrete transition hover:text-lemon">
-                <Twitter size={18} />
-              </a>
               <a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-concrete transition hover:text-lemon">
                 <Linkedin size={18} />
+              </a>
+                 <a href={site.socials.twitter} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-concrete transition hover:text-lemon">
+                <FaXTwitter size={18} />
               </a>
               <a href={site.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-concrete transition hover:text-lemon">
                 <Instagram size={18} />
