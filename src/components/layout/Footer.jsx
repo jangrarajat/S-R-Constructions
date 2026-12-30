@@ -15,8 +15,12 @@ export default function Footer() {
       <div className="mx-auto max-w-[1600px] px-6 py-16 md:px-10 md:py-24">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
-            <Link to="/" className="font-display text-2xl font-bold text-buttermilk">
-              ANIVANI<span className="text-lemon">.</span>
+            <Link to="/" className="inline-flex items-center">
+              <img
+                src="https://res.cloudinary.com/dobxire9c/image/upload/v1798624000/Anivani_LoO_2_r4wdh1.png"
+                alt="ANIVANI"
+                className="h-8 w-auto md:h-10"
+              />
             </Link>
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-concrete">
               {site.description}

@@ -45,10 +45,14 @@ export default function MobileMenu({ open, onClose }) {
       style={{ display: 'none' }}
     >
       <div className="flex items-center justify-between px-6 py-5">
-        <Link to="/" onClick={onClose} className="font-display text-2xl font-bold text-buttermilk">
-          ANIVANI<span className="text-lemon">.</span>
+        <Link to="/" onClick={onClose} className="flex items-center">
+          <img
+            src="https://res.cloudinary.com/dobxire9c/image/upload/v1798624000/Anivani_Logo_lbcq2v.png"
+            alt="ANIVANI"
+            className="h-8 w-auto"
+          />
         </Link>
-        
+
         {/* Close Button (X) */}
         <button
           onClick={onClose}

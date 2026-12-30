@@ -35,10 +35,14 @@ export default function Header() {
         <div className="mx-auto flex max-w-[1600px] items-center justify-between px-6 md:px-10">
           <Link
             to="/"
-            className="font-display text-xl font-bold tracking-tight text-buttermilk md:text-2xl"
+            className="flex items-center md:ml-20"
             aria-label={`${site.name} home`}
           >
-            ANIVANI
+            <img
+              src="https://res.cloudinary.com/dobxire9c/image/upload/v1798624000/Anivani_LoO_2_r4wdh1.png"
+              alt="ANIVANI"
+              className="h-8 w-auto md:h-10"
+            />
           </Link>
 
           <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
