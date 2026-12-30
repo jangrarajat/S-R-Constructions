@@ -459,8 +459,7 @@ export const projects = [
       'Well foundations were sunk to bedrock using pneumatic caissons, with all in-water work scheduled around tidal windows.',
     process: ['Marine survey', 'Caisson sinking', 'Pier construction', 'Deck cantilevering', 'Surfacing', 'Opening'],
     gallery: [
-      'https://images.unsplash.com/photo-1473042904451-00171c69419d?auto=format&fit=crop&w=1600&q=80',
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80',
+      
     ],
   },
  

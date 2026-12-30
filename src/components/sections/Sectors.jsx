@@ -4,29 +4,18 @@ import SectionHeading from '../ui/SectionHeading';
 
 const sectors = [
   {
-    title: 'Commercial',
-    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80',
-  },
-  {
-    title: 'Apartments',
-    image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
-  },
-  {
-    title: 'Flats',
-    image: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80',
-  },
-  {
-    title: 'Villas',
-    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
-  },
-  {
-    title: 'Public Sector',
-    image: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80',
-  },
-  {
     title: 'Industrial',
-    image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=800&q=80',
+    image: 'https://res.cloudinary.com/dobxire9c/image/upload/v1797608403/WhatsApp_Image_2026-04-04_at_1.33.00_PM_2_ncgiyu.jpg',
   },
+  {
+    title: 'Commercial',
+    image: 'https://res.cloudinary.com/dobxire9c/image/upload/v1797602183/Picture12_fb6jsi.jpg',
+  },
+  {
+    title: 'Residential',
+    image: 'https://res.cloudinary.com/dobxire9c/image/upload/v1796490482/PhotoshopExtension_Image_2_ec1gtl.png',
+  },
+  
 ];
 
 export default function Sectors() {

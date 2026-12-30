@@ -96,8 +96,7 @@ export default function About() {
             Builders of<br />consequence.
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-concrete">
-            {site.name} is a design-led construction firm established in {site.founded}. We deliver buildings that
-            perform as well as they look — across residential, commercial, industrial and civic sectors.
+            {site.name} is a design-led construction firm delivering buildings that perform as well as they look — across residential, commercial, industrial, and civic sectors.
           </p>
         </div>
       </section>
@@ -115,7 +114,7 @@ export default function About() {
                 The foundation of our company <strong>{site.name}</strong> rests on our team of experienced and dedicated professionals. Mahipal and Meghraj, together have an experience of over 15 years in the construction industry. With this experience, we bring a unique blend of expertise, dedication and quality to our company.
               </p>
               <p>
-                We are privileged to have got support of Mr. Mahipal , a professional with a vast experience of over 45 years, to be our mentor and associate. He is the guiding and motivating force, who provides us with necessary guidance.
+                We are privileged to have got support of Mr. Mahipal , a professional with a vast experience of over 15 years, to be our mentor and associate. He is the guiding and motivating force, who provides us with necessary guidance.
               </p>
               <p>
                 We believe that our complementary skills and experience enable our company to effectively manage and deliver a wide range of construction projects. We are strongly committed to quality, timeliness and customer satisfaction.
