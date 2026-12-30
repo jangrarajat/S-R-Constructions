@@ -12,49 +12,49 @@ const testimonials = [
   {
     number: '01',
     name: 'Mr. Dinesh Tailor',
-    company: 'Shree Cement',
+    company: 'Shree Cement Ltd., Nawalgarh',
     review:
       'The overall approach towards project execution was impressive. The team demonstrated strong technical understanding, maintained professional coordination and paid close attention to construction quality throughout the work.',
   },
   {
     number: '02',
     name: 'Mr. Navdeep',
-    company: 'Havells India Ltd.',
+    company: 'Havells India Ltd., Ghiloth',
     review:
       'What stood out was the professionalism and attention to detail. From initial planning to execution, the team maintained clear communication and delivered a well-organised construction experience.',
   },
   {
     number: '03',
     name: 'Mr. Vikash / Mr. Sharadh',
-    company: 'Rainbow Medicare Ltd.',
+    company: 'RAINBOW CHILDRENS MIDICARE LIMITED Gurgaon',
     review:
       'A professional team with a good understanding of infrastructure requirements. Their focus on quality, proper coordination and systematic execution made the overall project process smooth.',
   },
   {
     number: '04',
     name: 'Mr. Subhash',
-    company: 'DDN Golf',
+    company: 'DDA Golf Course, Dwarka',
     review:
       'The quality of workmanship and finishing deserves appreciation. The team maintained a practical approach towards execution and showed commitment to delivering work with attention to every detail.',
   },
   {
     number: '05',
     name: 'Mr. Rahul Dev',
-    company: 'Kingfa Science',
+    company: 'Kingfa Science & Technology India Ltd., Bhiwadi',
     review:
       'A dependable approach to construction and project management. Their planning, technical knowledge and ability to coordinate different project requirements made a positive impression.',
   },
   {
     number: '06',
     name: 'Mr. Hanuman',
-    company: 'Birla Nu',
+    company: 'BirlaNu Ltd. Jhajjar',
     review:
       'The team demonstrated dedication towards quality and professional standards. Their structured working process and attention to construction details reflected a serious commitment to the project.',
   },
   {
     number: '07',
     name: 'Mr. Mustkin',
-    company: 'Karma Lake Land',
+    company: 'Karma LakeLand, Manesar',
     review:
       'The overall construction approach reflected a good balance of planning, execution and finishing. The team showed professionalism throughout and maintained focus on delivering quality work.',
   },

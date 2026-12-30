@@ -16,9 +16,10 @@ export const site = {
   address: '3rd floor, 427/38, rajiv colony/ hans enclave , gurugram , haryana 122001',
   hours: 'Mon – Sat: 9:00 AM – 7:00 PM',
   socials: {
+    twitter : 'https://x.com/anivaniinfra?s=11' , 
     linkedin: 'https://www.linkedin.com/company/anivani-infra',
     facebook: 'https://www.facebook.com/share/1dKPEeoWkA/?mibextid=wwXIfr',
-    instagram: 'https://instagram.com',
+    instagram: 'https://www.instagram.com/anivani_infra?avpt=MXF0Y2liZWpwZDA1cA%3D%3D&utm_source=qr',
   },
 mapEmbed: 'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3508.059388620022!2d77.01797107549399!3d28.447626075765687!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjjCsDI2JzUxLjUiTiA3N8KwMDEnMTQuMCJF!5e0!3m2!1sen!2sin!4v1798559252519!5m2!1sen!2sin'
 };
