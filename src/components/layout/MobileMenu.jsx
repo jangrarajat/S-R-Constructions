@@ -47,7 +47,7 @@ export default function MobileMenu({ open, onClose }) {
       <div className="flex items-center justify-between px-6 py-5">
         <Link to="/" onClick={onClose} className="flex items-center">
           <img
-            src="https://res.cloudinary.com/dobxire9c/image/upload/v1798624000/Anivani_Logo_lbcq2v.png"
+            src="https://res.cloudinary.com/dobxire9c/image/upload/v1798625350/Anivani_LoO_3_iz2zax.png"
             alt="ANIVANI"
             className="h-8 w-auto"
           />
